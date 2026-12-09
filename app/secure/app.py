@@ -25,12 +25,30 @@ app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 app.config.update(
     SHOW_TRAINING_BANNER=False,
-    # SWA-CONF-02: session cookie readable by JavaScript, sent over plain HTTP,
-    # and sent on cross-site requests (no SameSite).
-    SESSION_COOKIE_HTTPONLY=False,
-    SESSION_COOKIE_SECURE=False,
-    SESSION_COOKIE_SAMESITE=None,
+    # SWA-CONF-02 fix: session cookie is HttpOnly (no JavaScript access), Secure
+    # (HTTPS only), SameSite=Lax (not sent on cross-site POSTs) and uses the
+    # __Host- prefix (browser enforces Secure, Path=/ and no Domain attribute).
+    SESSION_COOKIE_NAME="__Host-session",
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_SAMESITE="Lax",
 )
+
+# SWA-CONF-02 fix: security headers sent on every response.
+SECURITY_HEADERS = {
+    "Content-Security-Policy": (
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; "
+        "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    ),
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    # same-origin (not no-referrer): Flask-WTF checks the Referer on HTTPS POSTs.
+    "Referrer-Policy": "same-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+}
 
 # SWA-SESS-01 fix: every POST must carry a valid per-session CSRF token
 # (hidden csrf_token field in each form). Requests without it get 400.
@@ -68,8 +86,10 @@ with app.app_context():
 
 @app.after_request
 def set_security_headers(response):
-    # SWA-CONF-02: no Content-Security-Policy, HSTS, X-Content-Type-Options,
-    # X-Frame-Options / frame-ancestors or Referrer-Policy.
+    response.headers.update(SECURITY_HEADERS)
+    if request.endpoint != "static":
+        # Pages can contain private notes: do not let browsers or proxies cache them.
+        response.headers["Cache-Control"] = "no-store"
     return response
 
 
@@ -272,4 +292,12 @@ def import_data():
 if __name__ == "__main__":
     # SWA-CONF-01 fix: debug mode off. This entry point is for local development
     # only; the container runs gunicorn (see Dockerfile).
-    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8000")), debug=False)
+    # DEV_TLS=adhoc serves a throwaway self-signed certificate (needs the
+    # "cryptography" package), because the session cookie is Secure-only.
+    ssl_context = "adhoc" if os.environ.get("DEV_TLS") == "adhoc" else None
+    app.run(
+        host=os.environ.get("HOST", "127.0.0.1"),
+        port=int(os.environ.get("PORT", "8000")),
+        debug=False,
+        ssl_context=ssl_context,
+    )
