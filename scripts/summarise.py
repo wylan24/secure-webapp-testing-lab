@@ -335,7 +335,7 @@ def build():
         lines.append("None.")
     lines.append("")
 
-    (EVIDENCE / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
+    (EVIDENCE / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
     after = data["after"]
     bad = [f for fs in after[0].values() if fs for f in fs if f.severity in ("high", "medium")]

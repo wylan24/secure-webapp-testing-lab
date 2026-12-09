@@ -38,7 +38,7 @@ def main():
                 )
         out.append("")
     out += ["Sign-off: ____________________  Date: __________", ""]
-    (DIR / "pre-release-checklist.md").write_text("\n".join(out), encoding="utf-8")
+    (DIR / "pre-release-checklist.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
     print(f"wrote {DIR / 'pre-release-checklist.md'} ({len(rows)} items)")
 
 

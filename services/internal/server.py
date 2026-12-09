@@ -14,7 +14,8 @@ class Handler(BaseHTTPRequestHandler):
                 "service": "internal-admin",
                 "note": "Only reachable from inside the network.",
                 "token": "FAKE-DEMO-INTERNAL-TOKEN-not-a-real-credential",
-            }
+            },
+            indent=2,  # multi-line, like real metadata endpoints
         ).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
