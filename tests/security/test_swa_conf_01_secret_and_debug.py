@@ -2,7 +2,7 @@
 from flask import Flask
 from flask.sessions import SecureCookieSessionInterface
 
-from conftest import BASE_URL, Client
+from conftest import Client
 
 # The fake secret that is hard-coded in app/vulnerable/app.py. An attacker who has
 # read the source (public repo, leaked image, decompiled package) knows it.
@@ -19,10 +19,10 @@ def _forge_session(data):
 def test_session_cannot_be_forged_with_leaked_secret():
     c = Client()
     forged = _forge_session({"user_id": ADMIN_USER_ID})
-    host = BASE_URL.split("://", 1)[1].split(":")[0]
-    for name in ("session", "__Host-session"):
-        c.s.cookies.set(name, forged, domain=host, path="/")
-    page = c.get("/").text
+    # Send the forged value under both cookie names the apps use. The header is
+    # set directly because requests' cookie jar will not send cookies to a host
+    # name without a dot (such as the compose service name "vulnerable").
+    page = c.get("/", headers={"Cookie": f"session={forged}; __Host-session={forged}"}).text
     assert "Log out (admin)" not in page, "forged cookie signed with the hard-coded secret logged us in as admin"
 
 
