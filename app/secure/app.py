@@ -3,6 +3,7 @@
 THIS IS THE REMEDIATED ("after") VERSION. Each fix is marked with its test case ID.
 """
 import os
+import secrets
 from functools import wraps
 
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
@@ -17,9 +18,10 @@ from seed import seed
 
 app = Flask(__name__)
 
-# SWA-CONF-01: hard-coded secret key in source code. Anyone with the source can
-# forge session cookies (for example log in as admin).
-app.secret_key = "FAKE-DEMO-SECRET-flask-session-key-0123456789abcdef"
+# SWA-CONF-01 fix: the secret key comes from the environment (or a secrets
+# manager), never from source code. If it is not set, a random key is generated
+# at start-up: sessions then end when the app restarts, which is safe.
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 app.config.update(
     SHOW_TRAINING_BANNER=False,
@@ -44,6 +46,20 @@ DUMMY_HASH = hash_password("dummy-password-for-timing")
 def too_many_attempts(_exc):
     flash("Too many failed login attempts. Wait a minute and try again.")
     return render_template("login.html"), 429
+
+
+# SWA-CONF-01 fix: generic error pages. No stack traces, file paths or
+# framework versions are shown to the user; details go to the server log.
+@app.errorhandler(404)
+def not_found(_exc):
+    return render_template("error.html", message="Page not found."), 404
+
+
+@app.errorhandler(500)
+def server_error(_exc):
+    app.logger.exception("Unhandled error")
+    return render_template("error.html", message="Something went wrong."), 500
+
 
 app.teardown_appcontext(db.close_db)
 with app.app_context():
@@ -254,6 +270,6 @@ def import_data():
 
 
 if __name__ == "__main__":
-    # SWA-CONF-01: debug mode on. Unhandled errors show the Werkzeug debugger with
-    # a full traceback and source code.
-    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8000")), debug=True)
+    # SWA-CONF-01 fix: debug mode off. This entry point is for local development
+    # only; the container runs gunicorn (see Dockerfile).
+    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8000")), debug=False)
