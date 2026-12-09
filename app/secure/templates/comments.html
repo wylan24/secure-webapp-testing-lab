@@ -10,8 +10,8 @@
 {% endif %}
 <ul id="comments">
 {% for c in comments %}
-  {# SWA-INPV-02: |safe turns off autoescaping, so HTML and scripts in a comment run in every visitor's browser. #}
-  <li><strong>{{ c['author'] }}</strong>: <span class="comment-body">{{ c['body']|safe }}</span></li>
+  {# SWA-INPV-02 fix: no |safe. Jinja autoescaping encodes < > & " ' so a comment is shown as text. #}
+  <li><strong>{{ c['author'] }}</strong>: <span class="comment-body">{{ c['body'] }}</span></li>
 {% endfor %}
 </ul>
 {% endblock %}
