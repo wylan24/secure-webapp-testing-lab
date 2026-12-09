@@ -1,0 +1,96 @@
+name: security
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      zap_full:
+        description: "Also run the ZAP authenticated active scan (slow)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      security-events: write   # upload SARIF to code scanning
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0       # gitleaks scans the full history
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      # Runs every tool against both apps inside Docker (the runner has Docker).
+      # Findings on app/vulnerable are EXPECTED and never fail this step.
+      - name: Run all scanners and security tests
+        env:
+          SKIP_ZAP_FULL: ${{ (github.event_name == 'workflow_dispatch' && inputs.zap_full) && '0' || '1' }}
+        run: bash scripts/run-all.sh
+
+      - name: Show summary
+        if: always()
+        run: cat evidence/SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidence-${{ github.sha }}
+          path: evidence/
+
+      # Code scanning: one category per tool and app, so alerts for the
+      # intentionally vulnerable app are kept apart from the secure app.
+      - name: Upload SARIF - Semgrep (secure)
+        if: always() && hashFiles('evidence/after/semgrep/semgrep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with: { sarif_file: evidence/after/semgrep/semgrep.sarif, category: semgrep-secure }
+      - name: Upload SARIF - Semgrep (vulnerable)
+        if: always() && hashFiles('evidence/before/semgrep/semgrep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with: { sarif_file: evidence/before/semgrep/semgrep.sarif, category: semgrep-vulnerable }
+      - name: Upload SARIF - Bandit (secure)
+        if: always() && hashFiles('evidence/after/bandit/bandit.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with: { sarif_file: evidence/after/bandit/bandit.sarif, category: bandit-secure }
+      - name: Upload SARIF - OSV-Scanner (secure)
+        if: always() && hashFiles('evidence/after/osv-scanner/osv-scanner.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with: { sarif_file: evidence/after/osv-scanner/osv-scanner.sarif, category: osv-secure }
+
+      # The gate: the secure app must have no high or medium finding from any
+      # tool and no failing security test. The vulnerable app is not gated.
+      - name: Gate on the secure app
+        run: python scripts/summarise.py --gate
+
+      - name: Gate on secrets in Git history
+        run: |
+          tail -1 evidence/repo/gitleaks-history.txt
+          grep -q '^exit=0$' evidence/repo/gitleaks-history.txt
+
+  codeql:
+    # Optional extra SAST. Code scanning works on public repositories; private
+    # repositories need GitHub Advanced Security.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: python
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: codeql

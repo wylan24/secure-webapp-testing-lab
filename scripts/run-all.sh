@@ -17,11 +17,11 @@ ROOT_HOST="$(pwd -W 2>/dev/null || pwd)"
 # Stop Git Bash from rewriting container paths such as /src.
 export MSYS_NO_PATHCONV=1
 
-# Tool images. Exact versions and digests of every run are recorded in RUN_INFO.json.
+# Pinned tool images (checked to exist on 2026-12-10). Digests are recorded in RUN_INFO.json.
 SEMGREP_IMAGE="${SEMGREP_IMAGE:-semgrep/semgrep:1.189.0}"
-GITLEAKS_IMAGE="${GITLEAKS_IMAGE:-ghcr.io/gitleaks/gitleaks:latest}"
-OSV_IMAGE="${OSV_IMAGE:-ghcr.io/google/osv-scanner:latest}"
-ZAP_IMAGE="${ZAP_IMAGE:-ghcr.io/zaproxy/zaproxy:stable}"
+GITLEAKS_IMAGE="${GITLEAKS_IMAGE:-ghcr.io/gitleaks/gitleaks:v8.30.1}"
+OSV_IMAGE="${OSV_IMAGE:-ghcr.io/google/osv-scanner:v2.7.1}"
+ZAP_IMAGE="${ZAP_IMAGE:-ghcr.io/zaproxy/zaproxy:2.17.1}"
 TOOLS_IMAGE="swa-lab-tools:local"
 NETWORK="swa-lab_lab"
 SEMGREP_CONFIGS=(--config p/owasp-top-ten --config p/python --config p/flask --config /src/scanners/semgrep)
