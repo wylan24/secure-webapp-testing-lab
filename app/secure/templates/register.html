@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Register</h1>
 <form method="post" action="{{ url_for('register') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label>Username <input name="username" autocomplete="username" required></label>
   <label>Password (8+ characters) <input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
   <button type="submit">Create account</button>

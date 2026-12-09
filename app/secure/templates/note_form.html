@@ -3,6 +3,7 @@
 {% block content %}
 <h1>{{ 'Edit note' if note else 'New note' }}</h1>
 <form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label>Title <input name="title" value="{{ note['title'] if note else '' }}" required></label>
   <label>Body <textarea name="body" rows="8">{{ note['body'] if note else '' }}</textarea></label>
   <button type="submit">Save</button>

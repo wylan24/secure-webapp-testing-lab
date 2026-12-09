@@ -6,6 +6,7 @@ import os
 from functools import wraps
 
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
+from flask_wtf.csrf import CSRFProtect
 
 import db
 import importer
@@ -26,6 +27,10 @@ app.config.update(
     SESSION_COOKIE_SECURE=False,
     SESSION_COOKIE_SAMESITE=None,
 )
+
+# SWA-SESS-01 fix: every POST must carry a valid per-session CSRF token
+# (hidden csrf_token field in each form). Requests without it get 400.
+csrf = CSRFProtect(app)
 
 app.teardown_appcontext(db.close_db)
 with app.app_context():

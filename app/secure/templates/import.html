@@ -4,6 +4,7 @@
 <h1>Import CSV data from a URL</h1>
 <p>The CSV must have <code>name</code> and <code>value</code> columns.</p>
 <form method="post" action="{{ url_for('import_data') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label>URL <input name="url" type="url" value="{{ url }}" required></label>
   <button type="submit">Import</button>
 </form>

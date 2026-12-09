@@ -4,6 +4,7 @@
 <h1>Public comments</h1>
 {% if g.user %}
 <form method="post" action="{{ url_for('comments') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label>Comment <textarea name="body" rows="3" required></textarea></label>
   <button type="submit">Post</button>
 </form>
