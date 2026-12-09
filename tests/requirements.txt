@@ -1,0 +1,5 @@
+pytest==9.2.0
+requests==2.34.2
+packaging==25.0
+# Flask is needed only to forge a session cookie in test_swa_conf_01.
+Flask==3.1.3
