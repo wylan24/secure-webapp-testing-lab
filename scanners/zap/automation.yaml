@@ -1,0 +1,105 @@
+# ZAP Automation Framework plan: authenticated spider + active scan.
+#
+# Run by scripts/run-all.sh inside the docker compose network, once per app:
+#   TARGET_URL=http://vulnerable:8000  (before)
+#   TARGET_URL=https://secure:8000     (after)
+# ZAP only ever talks to TARGET_URL. The OAST add-on (out-of-band callbacks to
+# internet services) is uninstalled by run-all.sh and the rules that rely on it
+# are switched off below, so no scan traffic leaves this machine.
+#
+# Credentials are the fake test account from app/*/seed.py.
+
+env:
+  contexts:
+    - name: swa
+      urls:
+        - "${TARGET_URL}"
+      includePaths:
+        - "${TARGET_URL}.*"
+      excludePaths:
+        - "${TARGET_URL}/logout.*"
+        - "${TARGET_URL}/static/.*"
+      authentication:
+        # Browser-based login: ZAP drives headless Firefox through the login form.
+        # This works for both apps, including the secure one, whose login form
+        # needs a CSRF token and a same-origin Referer.
+        method: browser
+        parameters:
+          loginPageUrl: "${TARGET_URL}/login"
+          loginPageWait: 5
+          browserId: firefox-headless
+        verification:
+          method: poll
+          loggedInRegex: "Log out \\("
+          loggedOutRegex: ">Log in</a>"
+          pollFrequency: 60
+          pollUnits: requests
+          pollUrl: "${TARGET_URL}/"
+      sessionManagement:
+        method: cookie
+      users:
+        - name: alice
+          credentials:
+            username: alice
+            password: alice-password-1
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+
+  - type: spider
+    parameters:
+      context: swa
+      user: alice
+      url: "${TARGET_URL}/"
+      maxDuration: 2
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: activeScan
+    parameters:
+      context: swa
+      user: alice
+      maxScanDurationInMins: 15
+      maxRuleDurationInMins: 2
+    policyDefinition:
+      defaultStrength: medium
+      defaultThreshold: medium
+      rules:
+        # Rules that need an out-of-band (internet) callback server: off.
+        - id: 40046   # Server Side Request Forgery (uses OAST)
+          threshold: "off"
+        - id: 40043   # Log4Shell (uses OAST)
+          threshold: "off"
+        - id: 40045   # Spring4Shell
+          threshold: "off"
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk/
+      reportFile: zap-full
+      reportTitle: "ZAP authenticated scan - ${TARGET_URL}"
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/
+      reportFile: zap-full
+
+  - type: report
+    parameters:
+      template: sarif-json
+      reportDir: /zap/wrk/
+      reportFile: zap-full

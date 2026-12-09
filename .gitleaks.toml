@@ -1,0 +1,20 @@
+# gitleaks configuration for this repository.
+#
+# It uses the default gitleaks rules and adds ONE allowlist entry.
+#
+# Why the allowlist exists: app/vulnerable/app.py contains a hard-coded Flask
+# secret key on purpose (test case SWA-CONF-01, "hard-coded secret"). The value
+# is fake and obviously labelled FAKE-DEMO-SECRET. It is part of the training
+# material, so it must stay in the code and in Git history.
+#
+# The entry matches that exact value only. Any other secret, including any
+# other FAKE-DEMO-* value, is still reported. scripts/run-all.sh also runs
+# gitleaks on app/vulnerable WITHOUT this file, to show that the tool does find
+# the deliberate secret (evidence/before/gitleaks/).
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Deliberate fake secret for test case SWA-CONF-01 (training material, not a real key)"
+regexes = ['''^FAKE-DEMO-SECRET-flask-session-key-0123456789abcdef$''']

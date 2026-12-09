@@ -1,0 +1,72 @@
+# Custom Semgrep rules for flaws the registry rulesets are likely to miss in this
+# code base. Each rule names the test case it targets.
+rules:
+  - id: swa-jinja-safe-filter
+    # SWA-INPV-02 / SWA-AI-01
+    languages: [generic]
+    paths:
+      include: ["*.html", "*.jinja", "*.j2"]
+    pattern-regex: '\{\{[^}]*\|\s*safe\b[^}]*\}\}'
+    message: >-
+      The Jinja '|safe' filter turns off autoescaping. If the value can contain
+      user or model output, this is stored/reflected XSS. Remove '|safe', or
+      sanitise the HTML with an allowlist sanitiser (e.g. nh3) first.
+    severity: ERROR
+    metadata:
+      swa-test-case: SWA-INPV-02
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
+      owasp: "A05:2025 - Injection"
+      confidence: MEDIUM
+
+  - id: swa-note-query-without-owner-check
+    # SWA-ATHZ-01
+    languages: [python]
+    patterns:
+      - pattern: $DB.execute($QUERY, ...)
+      - metavariable-regex:
+          metavariable: $QUERY
+          # A literal query that reads, changes or deletes rows of a per-user
+          # table by id without also filtering on owner_id.
+          regex: '(?is)^[rbuf]*["'']+\s*(select\b.*\bfrom\s+notes\b|update\s+notes\b|delete\s+from\s+notes\b)(?!.*\bowner_id\b).*\bid\s*=\s*\?'
+    message: >-
+      Query on the per-user 'notes' table selects rows by id without an owner_id
+      condition. Unless ownership is checked elsewhere, any logged-in user can
+      read or change another user's note by changing the id (IDOR).
+    severity: WARNING
+    metadata:
+      swa-test-case: SWA-ATHZ-01
+      cwe: "CWE-639: Authorization Bypass Through User-Controlled Key"
+      owasp: "A01:2025 - Broken Access Control"
+      confidence: MEDIUM
+
+  - id: swa-outbound-request-without-ssrf-controls
+    # SWA-INPV-03
+    languages: [python]
+    patterns:
+      - pattern-either:
+          # Flag the request when the enclosing function never validates the URL...
+          - patterns:
+              - pattern: requests.$METHOD($URL, ...)
+              - pattern-not-inside: |
+                  def $F(..., $URL, ...):
+                      ...
+                      validate_url($URL)
+                      ...
+          # ...or when redirects are followed (a redirect can point anywhere).
+          - patterns:
+              - pattern: requests.$METHOD($URL, ...)
+              - pattern-not: requests.$METHOD(..., allow_redirects=False, ...)
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(get|post|put|patch|delete|head|request)$
+    message: >-
+      Outbound HTTP request to a URL that may come from the user, without a
+      visible allowlist check (validate_url) and with redirects enabled. This is
+      a Server-Side Request Forgery (SSRF) risk: the server can be made to call
+      127.0.0.1, internal services or cloud metadata (169.254.169.254).
+    severity: WARNING
+    metadata:
+      swa-test-case: SWA-INPV-03
+      cwe: "CWE-918: Server-Side Request Forgery (SSRF)"
+      owasp: "A01:2025 - Broken Access Control"
+      confidence: MEDIUM

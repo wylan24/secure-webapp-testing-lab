@@ -149,7 +149,9 @@ def register():
 
 
 def _login_username_key():
-    return "login-user:" + request.form.get("username", "").strip().lower()
+    # Triaged false positive: this is a rate-limit key for Flask-Limiter, not a
+    # view, so the string is never sent to the browser.
+    return "login-user:" + request.form.get("username", "").strip().lower()  # nosemgrep: python.flask.security.audit.directly-returned-format-string.directly-returned-format-string
 
 
 def _failed_login(response):
