@@ -3,9 +3,10 @@
 # Run by scripts/run-all.sh inside the docker compose network, once per app:
 #   TARGET_URL=http://vulnerable:8000  (before)
 #   TARGET_URL=https://secure:8000     (after)
-# ZAP only ever talks to TARGET_URL. The OAST add-on (out-of-band callbacks to
-# internet services) is uninstalled by run-all.sh and the rules that rely on it
-# are switched off below, so no scan traffic leaves this machine.
+# ZAP only ever talks to TARGET_URL. run-all.sh runs ZAP on the compose network
+# "scan", which is `internal: true`: it has no route to the internet, so no scan
+# traffic (including out-of-band/OAST callbacks) can leave this machine. The
+# rules that depend on OAST are also switched off below.
 #
 # Credentials are the fake test account from app/*/seed.py.
 
@@ -28,13 +29,13 @@ env:
           loginPageUrl: "${TARGET_URL}/login"
           loginPageWait: 5
           browserId: firefox-headless
+        # Judge the login state from normal responses. A poll URL is not used:
+        # ZAP 2.17.1 did not substitute ${TARGET_URL} in pollUrl, every poll
+        # failed, and the Insights add-on stopped the scan for 100% auth failures.
         verification:
-          method: poll
+          method: response
           loggedInRegex: "Log out \\("
           loggedOutRegex: ">Log in</a>"
-          pollFrequency: 60
-          pollUnits: requests
-          pollUrl: "${TARGET_URL}/"
       sessionManagement:
         method: cookie
       users:
@@ -58,6 +59,8 @@ jobs:
       user: alice
       url: "${TARGET_URL}/"
       maxDuration: 2
+      # Few threads: each re-authentication starts a headless browser.
+      threadCount: 2
 
   - type: passiveScan-wait
     parameters:
@@ -74,8 +77,9 @@ jobs:
       defaultThreshold: medium
       rules:
         # Rules that need an out-of-band (internet) callback server: off.
-        - id: 40046   # Server Side Request Forgery (uses OAST)
-          threshold: "off"
+        # The SSRF rule (40046) is not in the add-ons shipped in the 2.17.1
+        # image ("Unrecognised active scan rule ID"), so ZAP does not test SSRF
+        # here; see SWA-INPV-03.
         - id: 40043   # Log4Shell (uses OAST)
           threshold: "off"
         - id: 40045   # Spring4Shell
@@ -102,4 +106,6 @@ jobs:
     parameters:
       template: sarif-json
       reportDir: /zap/wrk/
-      reportFile: zap-full
+      # Different name: sarif-json also uses the .json extension and would
+      # overwrite the traditional-json report.
+      reportFile: zap-full-sarif

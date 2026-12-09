@@ -6,8 +6,10 @@
 # Usage:  bash scripts/run-all.sh            # everything
 #         SKIP_ZAP_FULL=1 bash scripts/run-all.sh   # skip the slow active scan
 #
-# Safety: dynamic tools run inside the compose network and only target the
-# "vulnerable" and "secure" containers. Nothing scans an external host.
+# Safety: dynamic tools run inside the compose networks and only target the
+# "vulnerable" and "secure" containers. Nothing scans an external host. ZAP runs
+# on the "scan" network, which is internal (no route to the internet), so even
+# out-of-band test payloads cannot reach anything outside this machine.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -23,7 +25,8 @@ GITLEAKS_IMAGE="${GITLEAKS_IMAGE:-ghcr.io/gitleaks/gitleaks:v8.30.1}"
 OSV_IMAGE="${OSV_IMAGE:-ghcr.io/google/osv-scanner:v2.7.1}"
 ZAP_IMAGE="${ZAP_IMAGE:-ghcr.io/zaproxy/zaproxy:2.17.1}"
 TOOLS_IMAGE="swa-lab-tools:local"
-NETWORK="swa-lab_lab"
+NETWORK="swa-lab_lab"        # tests: apps + datasource + internal service
+SCAN_NETWORK="swa-lab_scan"  # ZAP: the two apps only, no internet
 SEMGREP_CONFIGS=(--config p/owasp-top-ten --config p/python --config p/flask --config /src/scanners/semgrep)
 
 log() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
@@ -86,16 +89,16 @@ for app in vulnerable secure; do
   tail -3 "$out/pytest/pytest.txt"
 
   log "[$phase] ZAP baseline (passive DAST) against $url"
-  docker run --rm --network "$NETWORK" -v "$ROOT_HOST/$out/zap-baseline:/zap/wrk/:rw" "$ZAP_IMAGE" \
+  docker run --rm --network "$SCAN_NETWORK" -v "$ROOT_HOST/$out/zap-baseline:/zap/wrk/:rw" "$ZAP_IMAGE" \
     zap-baseline.py -t "$url" -r zap-baseline.html -J zap-baseline.json -w zap-baseline.md -I \
     > "$out/zap-baseline/zap-baseline.log" 2>&1
   echo "exit=$?" >> "$out/zap-baseline/zap-baseline.log"
 
   if [[ "${SKIP_ZAP_FULL:-0}" != "1" ]]; then
     log "[$phase] ZAP authenticated active scan (Automation Framework) against $url"
-    docker run --rm --network "$NETWORK" -e TARGET_URL="$url" \
+    docker run --rm --network "$SCAN_NETWORK" -e TARGET_URL="$url" \
       -v "$ROOT_HOST/scanners/zap:/zap/plan:ro" -v "$ROOT_HOST/$out/zap-full:/zap/wrk/:rw" "$ZAP_IMAGE" \
-      zap.sh -cmd -addonuninstall oast -autorun /zap/plan/automation.yaml \
+      zap.sh -cmd -autorun /zap/plan/automation.yaml \
       > "$out/zap-full/zap-full.log" 2>&1
     echo "exit=$?" >> "$out/zap-full/zap-full.log"
   else

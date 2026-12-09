@@ -7,7 +7,7 @@ services:
     build: ./app/vulnerable
     ports:
       - "127.0.0.1:8001:8000"   # http://127.0.0.1:8001  (INTENTIONALLY VULNERABLE)
-    networks: [lab]
+    networks: [lab, scan]
 
   secure:
     build: ./app/secure
@@ -18,7 +18,7 @@ services:
       IMPORT_ALLOWED_ORIGINS: "http://datasource:8080"
       # SECRET_KEY is deliberately not set here: the app generates a random key
       # at start-up. In a real deployment, inject it from a secrets manager.
-    networks: [lab]
+    networks: [lab, scan]
 
   # Legitimate CSV source for the import feature. No published port.
   datasource:
@@ -32,3 +32,7 @@ services:
 
 networks:
   lab: {}
+  # ZAP runs on this network only. `internal: true` means it has no route to the
+  # internet, so scan traffic can reach the two apps and nothing else.
+  scan:
+    internal: true

@@ -10,24 +10,31 @@ the lab containers):
 
 ```bash
 # Baseline: spider for 1 minute + passive scan only. Safe, fast.
-docker run --rm --network swa-lab_lab -v "$PWD/evidence/before/zap-baseline:/zap/wrk/:rw" \
+docker run --rm --network swa-lab_scan -v "$PWD/evidence/before/zap-baseline:/zap/wrk/:rw" \
   ghcr.io/zaproxy/zaproxy:2.17.1 zap-baseline.py -t http://vulnerable:8000 \
   -r zap-baseline.html -J zap-baseline.json -w zap-baseline.md -I
 
 # Authenticated spider + active scan (Automation Framework)
-docker run --rm --network swa-lab_lab -e TARGET_URL=http://vulnerable:8000 \
+docker run --rm --network swa-lab_scan -e TARGET_URL=http://vulnerable:8000 \
   -v "$PWD/scanners/zap:/zap/plan:ro" -v "$PWD/evidence/before/zap-full:/zap/wrk/:rw" \
-  ghcr.io/zaproxy/zaproxy:2.17.1 zap.sh -cmd -addonuninstall oast -autorun /zap/plan/automation.yaml
+  ghcr.io/zaproxy/zaproxy:2.17.1 zap.sh -cmd -autorun /zap/plan/automation.yaml
 ```
 
 The plan [`scanners/zap/automation.yaml`](../../scanners/zap/automation.yaml)
 logs in as the test user `alice`, spiders, waits for the passive scan, runs the
 active scan and writes HTML, JSON and SARIF reports.
 
-**Safety settings:** the OAST add-on (out-of-band callbacks to internet services)
-is uninstalled and the rules that need it (SSRF 40046, Log4Shell 40043,
-Spring4Shell 40045) are off, so no traffic leaves the machine. As a result ZAP
-does not test SSRF here; the regression tests do.
+**Safety settings:** ZAP runs on the compose network `swa-lab_scan`, which is
+`internal: true`: only the two apps are on it and it has no route to the internet
+(checked: `example.com` and `1.1.1.1` were unreachable from a container on it). So
+scan traffic, including out-of-band (OAST) payloads, cannot leave the machine. The
+OAST rules Log4Shell (40043) and Spring4Shell (40045) are also off. The SSRF rule
+(40046) is not in the add-ons shipped in the 2.17.1 image, so ZAP does not test
+SSRF here; the regression tests do.
+
+An earlier version tried `-addonuninstall oast`; ZAP refused because the
+`ascanrules` add-on depends on it. The internal network is the stronger control
+anyway: it does not depend on ZAP's configuration.
 
 **Reading the output:** JSON `site[].alerts[]`: `pluginid`, `name`, `riskcode`
 (3 high, 2 medium, 1 low, 0 info), `confidence`, `instances[]` (URL, parameter,
