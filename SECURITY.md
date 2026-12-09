@@ -17,6 +17,11 @@ Safety measures in this repository:
 - Every dynamic scan (OWASP ZAP, the pytest security tests) targets only these local
   containers. Do not point the scanners at hosts you do not own or have written
   permission to test.
+- ZAP runs on a Docker network marked `internal: true` that contains only the two apps
+  and has no route to the internet.
+- Outbound HTTP from both apps goes to a proxy that does not exist (only lab hosts are
+  in `NO_PROXY`), so the SSRF-vulnerable import feature cannot be used to reach the
+  internet, even by scanner payloads.
 - All secrets, passwords and tokens are fake test values. Fake secrets start with
   `FAKE-DEMO-` so they are easy to recognise.
 - The vulnerable app shows the banner "Intentionally vulnerable. For local training only."

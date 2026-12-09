@@ -25,7 +25,7 @@ PHASES = ("before", "after")
 FLAWS = {
     "SWA-INPV-01": "SQL injection in note search",
     "SWA-INPV-02": "Stored XSS in public comments",
-    "SWA-ATHZ-01": "IDOR on /notes/<id>",
+    "SWA-ATHZ-01": "IDOR on `/notes/<id>`",
     "SWA-SESS-01": "No CSRF protection",
     "SWA-CRYP-01": "Unsalted MD5 password hashes",
     "SWA-ATHN-01": "No login throttling",
@@ -332,16 +332,17 @@ def build():
         lines.append("None.")
     lines.append("")
 
-    lines += ["## Triaged false positives", ""]
+    lines += ["## Triaged false positives", "",
+              "ZAP leaves alerts that an `alertFilter` job marks as false positive out of its reports, "
+              "so they are not in the counts above and cannot be listed from the reports. The filters "
+              "are in [`scanners/zap/automation.yaml`](../scanners/zap/automation.yaml); the manual "
+              "check behind each one is in [`scanners/zap/triage.md`](../scanners/zap/triage.md)."]
     if TRIAGED:
-        lines.append("Excluded from the counts above. Each one was checked by hand; the evidence "
-                     "is in [`scanners/zap/triage.md`](../scanners/zap/triage.md).")
+        lines.append("Alerts still present in the reports but marked false positive:")
         lines.append("")
         lines += ["| Tool | Alert | Site |", "|---|---|---|"]
         for t, rule, site in sorted(set(TRIAGED)):
             lines.append(f"| {t} | {rule} | {site} |")
-    else:
-        lines.append("None.")
     lines.append("")
 
     lines += ["## Before: findings that do not map to one of the ten flaws", ""]

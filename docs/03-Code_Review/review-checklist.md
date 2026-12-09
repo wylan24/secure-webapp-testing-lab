@@ -21,7 +21,7 @@ How to use:
 | A1 | Does every SQL statement use bound parameters (`?` placeholders) or an ORM, never string formatting, `+`, `%` or f-strings with request data? | V1.2.4 | SWA-INPV-01 |
 | A2 | Are table/column names that come from users checked against a fixed allowlist? | V1.2.4 | SWA-INPV-01 |
 | A3 | Is template autoescaping on, and is there no `|safe`, `Markup()` or `{% autoescape false %}` on data that a user (or a model) can influence? | V1.2.1 | SWA-INPV-02, SWA-AI-01 |
-| A4 | Is any HTML that must be rendered passed through an allowlist sanitiser (e.g. nh3)? | V1.3.1 | SWA-AI-01 |
+| A4 | Is any HTML that must be rendered passed through an allowlist sanitiser (e.g. nh3)? | V1.3.1 | SWA-AI-01 (not implemented) |
 | A5 | Before the server calls a URL it got from a user: is scheme, host and port checked against an allowlist, are loopback/private/link-local addresses refused, are redirects off, are there timeouts and a size limit? | V1.3.6, V15.3.2 | SWA-INPV-03 |
 | A6 | Are error messages free of fetched content, SQL, stack traces and file paths? | V16.5.1 | SWA-CONF-01, SWA-INPV-03 |
 
