@@ -166,14 +166,10 @@ def search():
     q = request.args.get("q", "")
     results = []
     if q:
-        # SWA-INPV-01: user input is concatenated into the SQL statement.
-        # q = "' UNION SELECT id, username, password_hash FROM users --" dumps every
-        # user's password hash; q = "' OR '1'='1" returns every user's notes.
-        sql = (
-            "SELECT id, title, body FROM notes "
-            f"WHERE owner_id = {g.user['id']} AND title LIKE '%{q}%'"
-        )
-        results = db.get_db().execute(sql).fetchall()
+        # SWA-INPV-01 fix: parameterised query. The driver sends q as data, never
+        # as SQL, so quotes in q cannot change the statement.
+        sql = "SELECT id, title, body FROM notes WHERE owner_id = ? AND title LIKE ?"
+        results = db.get_db().execute(sql, (g.user["id"], f"%{q}%")).fetchall()
     return render_template("search.html", q=q, results=results)
 
 
