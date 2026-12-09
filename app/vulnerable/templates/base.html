@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Notes and Data Import{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if config.SHOW_TRAINING_BANNER %}
+  <div class="banner" role="alert">Intentionally vulnerable. For local training only.</div>
+  {% endif %}
+  <nav>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('comments') }}">Comments</a>
+    {% if g.user %}
+      <a href="{{ url_for('new_note') }}">New note</a>
+      <a href="{{ url_for('search') }}">Search</a>
+      <a href="{{ url_for('import_data') }}">Import</a>
+      <form class="inline" method="post" action="{{ url_for('logout') }}">
+        <button type="submit">Log out ({{ g.user['username'] }})</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+  <main>
+    {% for message in get_flashed_messages() %}
+      <p class="flash">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

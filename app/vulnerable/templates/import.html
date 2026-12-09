@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Import CSV{% endblock %}
+{% block content %}
+<h1>Import CSV data from a URL</h1>
+<p>The CSV must have <code>name</code> and <code>value</code> columns.</p>
+<form method="post" action="{{ url_for('import_data') }}">
+  <label>URL <input name="url" type="url" value="{{ url }}" required></label>
+  <button type="submit">Import</button>
+</form>
+<h2>Imported rows</h2>
+<table id="imported">
+  <tr><th>Source</th><th>Name</th><th>Value</th></tr>
+  {% for row in rows %}
+  <tr><td>{{ row['source_url'] }}</td><td>{{ row['name'] }}</td><td>{{ row['value'] }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
