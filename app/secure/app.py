@@ -6,6 +6,8 @@ import os
 from functools import wraps
 
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from flask_wtf.csrf import CSRFProtect
 
 import db
@@ -31,6 +33,17 @@ app.config.update(
 # SWA-SESS-01 fix: every POST must carry a valid per-session CSRF token
 # (hidden csrf_token field in each form). Requests without it get 400.
 csrf = CSRFProtect(app)
+
+# SWA-ATHN-01 fix: rate limiter for login attempts. In-memory storage works
+# because the container runs one process; use Redis or similar when scaling out.
+limiter = Limiter(get_remote_address, app=app, storage_uri="memory://")
+DUMMY_HASH = hash_password("dummy-password-for-timing")
+
+
+@app.errorhandler(429)
+def too_many_attempts(_exc):
+    flash("Too many failed login attempts. Wait a minute and try again.")
+    return render_template("login.html"), 429
 
 app.teardown_appcontext(db.close_db)
 with app.app_context():
@@ -99,14 +112,30 @@ def register():
     return render_template("register.html")
 
 
-# SWA-ATHN-01: no limit on login attempts, so passwords can be brute-forced.
+def _login_username_key():
+    return "login-user:" + request.form.get("username", "").strip().lower()
+
+
+def _failed_login(response):
+    return response.status_code == 401
+
+
+# SWA-ATHN-01 fix: throttle failed logins per username (stops guessing one
+# account from many IPs) and per client IP (stops spraying many accounts).
+# Only failed attempts count, so normal users are not slowed down. Limits are
+# short (per minute) to avoid letting an attacker lock real users out for long.
 @app.route("/login", methods=["GET", "POST"])
+@limiter.limit("5 per minute", methods=["POST"], key_func=_login_username_key, deduct_when=_failed_login)
+@limiter.limit("20 per minute", methods=["POST"], deduct_when=_failed_login)
 def login():
     if request.method == "POST":
         username = request.form.get("username", "")
         password = request.form.get("password", "")
         user = db.get_db().execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
-        if user and verify_password(user["password_hash"], password):
+        # Check a dummy hash when the user does not exist, so response time does
+        # not reveal which usernames are registered.
+        stored = user["password_hash"] if user else DUMMY_HASH
+        if verify_password(stored, password) and user:
             session.clear()
             session["user_id"] = user["id"]
             return redirect(url_for("index"))
