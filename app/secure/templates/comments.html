@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Public comments{% endblock %}
+{% block content %}
+<h1>Public comments</h1>
+{% if g.user %}
+<form method="post" action="{{ url_for('comments') }}">
+  <label>Comment <textarea name="body" rows="3" required></textarea></label>
+  <button type="submit">Post</button>
+</form>
+{% endif %}
+<ul id="comments">
+{% for c in comments %}
+  {# SWA-INPV-02: |safe turns off autoescaping, so HTML and scripts in a comment run in every visitor's browser. #}
+  <li><strong>{{ c['author'] }}</strong>: <span class="comment-body">{{ c['body']|safe }}</span></li>
+{% endfor %}
+</ul>
+{% endblock %}

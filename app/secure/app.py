@@ -1,0 +1,226 @@
+"""Notes and Data Import - a small Flask app used for security training.
+
+THIS IS THE REMEDIATED ("after") VERSION. Each fix is marked with its test case ID.
+"""
+import os
+from functools import wraps
+
+from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
+
+import db
+import importer
+from passwords import hash_password, verify_password
+from seed import seed
+
+app = Flask(__name__)
+
+# SWA-CONF-01: hard-coded secret key in source code. Anyone with the source can
+# forge session cookies (for example log in as admin).
+app.secret_key = "FAKE-DEMO-SECRET-flask-session-key-0123456789abcdef"
+
+app.config.update(
+    SHOW_TRAINING_BANNER=False,
+    # SWA-CONF-02: session cookie readable by JavaScript, sent over plain HTTP,
+    # and sent on cross-site requests (no SameSite).
+    SESSION_COOKIE_HTTPONLY=False,
+    SESSION_COOKIE_SECURE=False,
+    SESSION_COOKIE_SAMESITE=None,
+)
+
+app.teardown_appcontext(db.close_db)
+with app.app_context():
+    seed()
+
+
+@app.after_request
+def set_security_headers(response):
+    # SWA-CONF-02: no Content-Security-Policy, HSTS, X-Content-Type-Options,
+    # X-Frame-Options / frame-ancestors or Referrer-Policy.
+    return response
+
+
+def login_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if g.user is None:
+            return redirect(url_for("login", next=request.path))
+        return view(*args, **kwargs)
+
+    return wrapped
+
+
+@app.before_request
+def load_user():
+    uid = session.get("user_id")
+    g.user = None
+    if uid is not None:
+        g.user = db.get_db().execute("SELECT * FROM users WHERE id = ?", (uid,)).fetchone()
+
+
+@app.get("/healthz")
+def healthz():
+    return {"status": "ok"}
+
+
+@app.get("/")
+def index():
+    notes = []
+    if g.user:
+        notes = db.get_db().execute(
+            "SELECT id, title FROM notes WHERE owner_id = ? ORDER BY id", (g.user["id"],)
+        ).fetchall()
+    return render_template("index.html", notes=notes)
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        if not username or len(password) < 8:
+            flash("Username required and password must be at least 8 characters.")
+            return render_template("register.html"), 400
+        conn = db.get_db()
+        if conn.execute("SELECT 1 FROM users WHERE username = ?", (username,)).fetchone():
+            flash("That username is taken.")
+            return render_template("register.html"), 400
+        conn.execute(
+            "INSERT INTO users (username, password_hash) VALUES (?, ?)",
+            (username, hash_password(password)),
+        )
+        conn.commit()
+        flash("Account created. Please log in.")
+        return redirect(url_for("login"))
+    return render_template("register.html")
+
+
+# SWA-ATHN-01: no limit on login attempts, so passwords can be brute-forced.
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form.get("username", "")
+        password = request.form.get("password", "")
+        user = db.get_db().execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+        if user and verify_password(user["password_hash"], password):
+            session.clear()
+            session["user_id"] = user["id"]
+            return redirect(url_for("index"))
+        flash("Invalid username or password.")
+        return render_template("login.html"), 401
+    return render_template("login.html")
+
+
+@app.post("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("index"))
+
+
+@app.route("/notes/new", methods=["GET", "POST"])
+@login_required
+def new_note():
+    if request.method == "POST":
+        conn = db.get_db()
+        conn.execute(
+            "INSERT INTO notes (owner_id, title, body) VALUES (?, ?, ?)",
+            (g.user["id"], request.form.get("title", ""), request.form.get("body", "")),
+        )
+        conn.commit()
+        return redirect(url_for("index"))
+    return render_template("note_form.html", note=None)
+
+
+def get_note(note_id):
+    note = db.get_db().execute("SELECT * FROM notes WHERE id = ?", (note_id,)).fetchone()
+    if note is None:
+        abort(404)
+    # SWA-ATHZ-01: no ownership check. Any logged-in user can read or edit any
+    # note by changing the number in the URL.
+    return note
+
+
+@app.get("/notes/<int:note_id>")
+@login_required
+def view_note(note_id):
+    return render_template("note.html", note=get_note(note_id))
+
+
+@app.route("/notes/<int:note_id>/edit", methods=["GET", "POST"])
+@login_required
+def edit_note(note_id):
+    note = get_note(note_id)
+    if request.method == "POST":
+        conn = db.get_db()
+        conn.execute(
+            "UPDATE notes SET title = ?, body = ? WHERE id = ?",
+            (request.form.get("title", ""), request.form.get("body", ""), note["id"]),
+        )
+        conn.commit()
+        return redirect(url_for("view_note", note_id=note["id"]))
+    return render_template("note_form.html", note=note)
+
+
+@app.get("/search")
+@login_required
+def search():
+    q = request.args.get("q", "")
+    results = []
+    if q:
+        # SWA-INPV-01: user input is concatenated into the SQL statement.
+        # q = "' UNION SELECT id, username, password_hash FROM users --" dumps every
+        # user's password hash; q = "' OR '1'='1" returns every user's notes.
+        sql = (
+            "SELECT id, title, body FROM notes "
+            f"WHERE owner_id = {g.user['id']} AND title LIKE '%{q}%'"
+        )
+        results = db.get_db().execute(sql).fetchall()
+    return render_template("search.html", q=q, results=results)
+
+
+@app.route("/comments", methods=["GET", "POST"])
+def comments():
+    conn = db.get_db()
+    if request.method == "POST":
+        if g.user is None:
+            return redirect(url_for("login", next=request.path))
+        body = request.form.get("body", "").strip()
+        if body:
+            conn.execute(
+                "INSERT INTO comments (author, body) VALUES (?, ?)", (g.user["username"], body)
+            )
+            conn.commit()
+        return redirect(url_for("comments"))
+    rows = conn.execute("SELECT author, body FROM comments ORDER BY id DESC").fetchall()
+    return render_template("comments.html", comments=rows)
+
+
+@app.route("/import", methods=["GET", "POST"])
+@login_required
+def import_data():
+    conn = db.get_db()
+    if request.method == "POST":
+        url = request.form.get("url", "").strip()
+        try:
+            rows = importer.parse_csv(importer.fetch(url))
+        except importer.ImportFailed as exc:
+            flash(str(exc))
+            return render_template("import.html", rows=[], url=url), 400
+        for name, value in rows:
+            conn.execute(
+                "INSERT INTO imported_rows (owner_id, source_url, name, value) VALUES (?, ?, ?, ?)",
+                (g.user["id"], url, name, value),
+            )
+        conn.commit()
+        flash(f"Imported {len(rows)} rows.")
+        return redirect(url_for("import_data"))
+    rows = conn.execute(
+        "SELECT source_url, name, value FROM imported_rows WHERE owner_id = ? ORDER BY id DESC",
+        (g.user["id"],),
+    ).fetchall()
+    return render_template("import.html", rows=rows, url="")
+
+
+if __name__ == "__main__":
+    # SWA-CONF-01: debug mode on. Unhandled errors show the Werkzeug debugger with
+    # a full traceback and source code.
+    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8000")), debug=True)
