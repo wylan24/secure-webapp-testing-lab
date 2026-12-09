@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl \
        -addext "subjectAltName=DNS:localhost,DNS:secure,IP:127.0.0.1" \
        -keyout /certs/key.pem -out /certs/cert.pem
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --require-hashes -r requirements.txt
 COPY . .
 # SWA-CONF-01 fix: production WSGI server (gunicorn), no debugger, non-root user.
 RUN useradd --system --uid 10001 appuser && mkdir -p /app/instance && chown appuser /app/instance \
