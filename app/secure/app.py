@@ -225,8 +225,9 @@ def edit_note(note_id):
     if request.method == "POST":
         conn = db.get_db()
         conn.execute(
-            "UPDATE notes SET title = ?, body = ? WHERE id = ?",
-            (request.form.get("title", ""), request.form.get("body", ""), note["id"]),
+            # Defence in depth: the UPDATE is also scoped to the owner.
+            "UPDATE notes SET title = ?, body = ? WHERE id = ? AND owner_id = ?",
+            (request.form.get("title", ""), request.form.get("body", ""), note["id"], g.user["id"]),
         )
         conn.commit()
         return redirect(url_for("view_note", note_id=note["id"]))
