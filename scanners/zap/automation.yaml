@@ -53,6 +53,18 @@ jobs:
     parameters:
       maxAlertsPerRule: 10
 
+  # Triaged false positives on the SECURE app only (the URL pattern does not
+  # match the vulnerable app). Evidence and reasoning: scanners/zap/triage.md.
+  # Keep each filter as narrow as possible: one rule, one host, named parameters.
+  - type: alertFilter
+    alertFilters:
+      - ruleId: 40018            # SQL Injection
+        newRisk: "False Positive"
+        url: "https://secure:8000/(login|import)"
+        urlRegex: true
+        parameter: "^(username|password|url)$"
+        parameterRegex: true
+
   - type: spider
     parameters:
       context: swa

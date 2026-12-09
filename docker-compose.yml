@@ -2,11 +2,21 @@
 # apps cannot be reached from other machines. Never change these to 0.0.0.0.
 name: swa-lab
 
+# Outbound HTTP from the apps goes to a proxy that does not exist, so the import
+# feature (and SSRF payloads sent to it by ZAP) cannot reach the internet. Lab
+# hosts are listed in NO_PROXY and stay reachable, so the SSRF demo still works.
+x-no-egress: &no-egress
+  HTTP_PROXY: "http://egress-blocked.invalid:9"
+  HTTPS_PROXY: "http://egress-blocked.invalid:9"
+  NO_PROXY: "localhost,127.0.0.1,vulnerable,secure,datasource,internal"
+
 services:
   vulnerable:
     build: ./app/vulnerable
     ports:
       - "127.0.0.1:8001:8000"   # http://127.0.0.1:8001  (INTENTIONALLY VULNERABLE)
+    environment:
+      <<: *no-egress
     networks: [lab, scan]
 
   secure:
@@ -14,6 +24,7 @@ services:
     ports:
       - "127.0.0.1:8002:8000"   # https://127.0.0.1:8002 (self-signed certificate)
     environment:
+      <<: *no-egress
       # Only this origin may be used by "Import CSV from URL" (SWA-INPV-03).
       IMPORT_ALLOWED_ORIGINS: "http://datasource:8080"
       # SECRET_KEY is deliberately not set here: the app generates a random key

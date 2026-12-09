@@ -183,6 +183,9 @@ def parse_gitleaks(d):
     ]
 
 
+TRIAGED = []  # ZAP alerts marked false positive, listed separately in SUMMARY.md
+
+
 def parse_zap(path, tool):
     data = load_json(path)
     if data is None:
@@ -191,6 +194,10 @@ def parse_zap(path, tool):
     for site in data.get("site", []):
         for a in site.get("alerts", []):
             name = a.get("name") or a.get("alert", "")
+            if str(a.get("riskcode")) == "-1" or str(a.get("confidence")) == "0":
+                # Marked "False Positive" by an alertFilter (see scanners/zap/triage.md).
+                TRIAGED.append((tool, f'{a.get("pluginid")}: {name}', site.get("@name", "")))
+                continue
             flaw = keyword_flaw(name, ZAP_MAP)
             count = int(a.get("count") or len(a.get("instances", [])) or 1)
             out.append(Finding(tool, f'{a.get("pluginid")}: {name} (x{count})', norm_sev(a.get("riskcode")), site.get("@name", ""), flaw, name))
@@ -321,6 +328,18 @@ def build():
         lines += ["| Tool | Severity | Rule / alert | Location | Maps to |", "|---|---|---|---|---|"]
         for f in sorted(remaining, key=lambda f: (SEVERITIES.index(f.severity), f.tool)):
             lines.append(f"| {f.tool} | {f.severity} | {f.rule} | {f.location} | {f.flaw or 'other'} |")
+    else:
+        lines.append("None.")
+    lines.append("")
+
+    lines += ["## Triaged false positives", ""]
+    if TRIAGED:
+        lines.append("Excluded from the counts above. Each one was checked by hand; the evidence "
+                     "is in [`scanners/zap/triage.md`](../scanners/zap/triage.md).")
+        lines.append("")
+        lines += ["| Tool | Alert | Site |", "|---|---|---|"]
+        for t, rule, site in sorted(set(TRIAGED)):
+            lines.append(f"| {t} | {rule} | {site} |")
     else:
         lines.append("None.")
     lines.append("")
