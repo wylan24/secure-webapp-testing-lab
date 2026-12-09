@@ -9,7 +9,8 @@ into Web, Mobile and AI-Enabled Development*. It shows the report's recommendati
 one small Flask application:
 
 - `app/vulnerable/`: a "Notes and Data Import" app with ten deliberate flaws (before).
-- `app/secure/`: the same app with every flaw fixed, one Git commit per fix (after).
+- `app/secure/`: the same app with every flaw fixed (after), in commits named
+  `fix(SWA-ID): ...` (one per flaw, plus a follow-up for SWA-ATHZ-01 and SWA-SUPP-01).
   `diff -r app/vulnerable app/secure` shows only security changes.
 - Static, dependency, secret and dynamic testing with well-known tools, manual code
   review, and security regression tests that fail before and pass after.
