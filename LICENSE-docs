@@ -1,0 +1,16 @@
+The documentation in this repository (docs/, README.md and other Markdown files)
+is licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+licence (CC BY-SA 4.0), the same licence used by the OWASP Web Security Testing
+Guide.
+
+Copyright (c) 2026 wylan24
+
+You are free to share and adapt the material for any purpose, including
+commercially, provided you give appropriate credit, link to the licence, indicate
+if changes were made, and distribute your contributions under the same licence.
+
+Full legal text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Parts of the documentation structure and test descriptions are adapted from the
+OWASP Web Security Testing Guide v4.2 (https://owasp.org/www-project-web-security-testing-guide/),
+(c) the OWASP Foundation, licensed CC BY-SA 4.0.
