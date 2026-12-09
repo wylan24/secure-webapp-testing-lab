@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="22" skipped="0" tests="25" time="1.083" timestamp="2026-12-09T22:30:38.088151+00:00" hostname="3a2de7810315"><testcase classname="tests.security.test_swa_athn_01_login_throttling" name="test_repeated_failed_logins_are_throttled" time="0.074"><failure message="AssertionError: 10 wrong passwords in a row were never throttled: [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]&#10;assert 429 in [401, 401, 401, 401, 401, 401, ...]">marker = 'swa69f893c08644'
+
+    def test_repeated_failed_logins_are_throttled(marker):
+        # Register a throwaway account so the test never locks out alice/bob/admin.
+        c = Client()
+        username, password = f"user{marker}", f"pw-{marker}-ok"
+        c.post_form("/register", {"username": username, "password": password})
+    
+        codes = [c.login(username, "wrong-password").status_code for _ in range(10)]
+&gt;       assert 429 in codes, f"10 wrong passwords in a row were never throttled: {codes}"
+E       AssertionError: 10 wrong passwords in a row were never throttled: [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]
+E       assert 429 in [401, 401, 401, 401, 401, 401, ...]
+
+tests/security/test_swa_athn_01_login_throttling.py:12: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_athn_01_login_throttling" name="test_correct_login_still_works" time="0.017" /><testcase classname="tests.security.test_swa_athz_01_idor" name="test_other_user_cannot_read_note" time="0.034"><failure message="AssertionError: Bob read Alice's private note&#10;assert 'secret body...e5e0e10de75d' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'&#10;  &#10;  'secret body swae5e0e10de75d' is contained here:&#10;    ote-body&quot;&gt;secret body swae5e0e10de75d&lt;/pre&gt;&#10;    &lt;p&gt;&lt;a href=&quot;/notes/5/edit&quot;&gt;Edit&lt;/a&gt;&lt;/p&gt;&#10;    &#10;      &lt;/main&gt;&#10;    &lt;/body&gt;&#10;    &lt;/html&gt;">bob = &lt;conftest.Client object at 0x74b45a690910&gt;
+alice_note = (5, 'swae5e0e10de75d')
+
+    def test_other_user_cannot_read_note(bob, alice_note):
+        note_id, marker = alice_note
+        r = bob.get(f"/notes/{note_id}")
+&gt;       assert f"secret body {marker}" not in r.text, "Bob read Alice's private note"
+E       AssertionError: Bob read Alice's private note
+E       assert 'secret body...e5e0e10de75d' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'
+E         
+E         'secret body swae5e0e10de75d' is contained here:
+E           ote-body"&gt;secret body swae5e0e10de75d&lt;/pre&gt;
+E           &lt;p&gt;&lt;a href="/notes/5/edit"&gt;Edit&lt;/a&gt;&lt;/p&gt;
+E           
+E             &lt;/main&gt;
+E           &lt;/body&gt;
+E           &lt;/html&gt;
+
+tests/security/test_swa_athz_01_idor.py:19: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_athz_01_idor" name="test_other_user_cannot_edit_note" time="0.029"><failure message="AssertionError: Bob overwrote Alice's note&#10;assert 'hacked by bob' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'&#10;  &#10;  'hacked by bob' is contained here:&#10;    &#10;      &lt;title&gt;hacked by bob&lt;/title&gt;&#10;      &lt;link rel=&quot;stylesheet&quot; href=&quot;/static/style.css&quot;&gt;&#10;    &lt;/head&gt;&#10;    &lt;body&gt;...&#10;  &#10;  ...Full output truncated, use '-vv' to show">alice = &lt;conftest.Client object at 0x74b45a688b00&gt;
+bob = &lt;conftest.Client object at 0x74b45a690910&gt;
+alice_note = (6, 'swa64deacfdbb79')
+
+    def test_other_user_cannot_edit_note(alice, bob, alice_note):
+        note_id, marker = alice_note
+        # Bob uses a CSRF token from a page he can legitimately load, so this test
+        # checks authorisation, not CSRF.
+        bob.post_form(
+            f"/notes/{note_id}/edit",
+            {"title": "hacked by bob", "body": "hacked by bob"},
+            form_path="/notes/new",
+        )
+        r = alice.get(f"/notes/{note_id}")
+&gt;       assert "hacked by bob" not in r.text, "Bob overwrote Alice's note"
+E       AssertionError: Bob overwrote Alice's note
+E       assert 'hacked by bob' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'
+E         
+E         'hacked by bob' is contained here:
+E           
+E             &lt;title&gt;hacked by bob&lt;/title&gt;
+E             &lt;link rel="stylesheet" href="/static/style.css"&gt;
+E           &lt;/head&gt;
+E           &lt;body&gt;...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/security/test_swa_athz_01_idor.py:33: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_conf_01_secret_and_debug" name="test_session_cannot_be_forged_with_leaked_secret" time="0.007"><failure message="AssertionError: forged cookie signed with the hard-coded secret logged us in as admin&#10;assert 'Log out (admin)' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'&#10;  &#10;  'Log out (admin)' is contained here:&#10;    =&quot;submit&quot;&gt;Log out (admin)&lt;/button&gt;&#10;          &lt;/form&gt;&#10;        &#10;      &lt;/nav&gt;&#10;      &lt;main&gt;...&#10;  &#10;  ...Full output truncated, use '-vv' to show">def test_session_cannot_be_forged_with_leaked_secret():
+        c = Client()
+        forged = _forge_session({"user_id": ADMIN_USER_ID})
+        # Send the forged value under both cookie names the apps use. The header is
+        # set directly because requests' cookie jar will not send cookies to a host
+        # name without a dot (such as the compose service name "vulnerable").
+        page = c.get("/", headers={"Cookie": f"session={forged}; __Host-session={forged}"}).text
+&gt;       assert "Log out (admin)" not in page, "forged cookie signed with the hard-coded secret logged us in as admin"
+E       AssertionError: forged cookie signed with the hard-coded secret logged us in as admin
+E       assert 'Log out (admin)' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'
+E         
+E         'Log out (admin)' is contained here:
+E           ="submit"&gt;Log out (admin)&lt;/button&gt;
+E                 &lt;/form&gt;
+E               
+E             &lt;/nav&gt;
+E             &lt;main&gt;...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/security/test_swa_conf_01_secret_and_debug.py:26: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_conf_01_secret_and_debug" name="test_errors_do_not_show_debugger_or_traceback" time="0.025"><failure message="AssertionError: stack trace shown to the user&#10;assert 'Traceback' not in '&lt;!doctype h...t\n\n\n--&gt;\n'&#10;  &#10;  'Traceback' is contained here:&#10;    raceback&quot;&gt;Traceback &lt;em&gt;(most recent call last)&lt;/em&gt;&lt;/h2&gt;&#10;  ?           +++++++++&#10;    &lt;div class=&quot;traceback&quot;&gt;&#10;      &lt;h3&gt;&lt;/h3&gt;&#10;      &lt;ul&gt;&lt;li&gt;&lt;div class=&quot;frame&quot; id=&quot;frame-123186968256064&quot;&gt;...&#10;  &#10;  ...Full output truncated, use '-vv' to show">alice = &lt;conftest.Client object at 0x74b45a688b00&gt;
+
+    def test_errors_do_not_show_debugger_or_traceback(alice):
+        # An invalid URL makes the HTTP library raise an exception inside the import.
+        r = alice.post_form("/import", {"url": "http://[invalid"})
+        body = r.text
+&gt;       assert "Traceback" not in body, "stack trace shown to the user"
+E       AssertionError: stack trace shown to the user
+E       assert 'Traceback' not in '&lt;!doctype h...t\n\n\n--&gt;\n'
+E         
+E         'Traceback' is contained here:
+E           raceback"&gt;Traceback &lt;em&gt;(most recent call last)&lt;/em&gt;&lt;/h2&gt;
+E         ?           +++++++++
+E           &lt;div class="traceback"&gt;
+E             &lt;h3&gt;&lt;/h3&gt;
+E             &lt;ul&gt;&lt;li&gt;&lt;div class="frame" id="frame-123186968256064"&gt;...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/security/test_swa_conf_01_secret_and_debug.py:33: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_conf_02_headers_and_cookies" name="test_content_security_policy" time="0.003"><failure message="AssertionError: no Content-Security-Policy header&#10;assert ''">home = &lt;Response [200]&gt;
+
+    def test_content_security_policy(home):
+        csp = home.headers.get("Content-Security-Policy", "")
+&gt;       assert csp, "no Content-Security-Policy header"
+E       AssertionError: no Content-Security-Policy header
+E       assert ''
+
+tests/security/test_swa_conf_02_headers_and_cookies.py:15: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_conf_02_headers_and_cookies" name="test_hsts" time="0.000"><failure message="AssertionError: no Strict-Transport-Security header&#10;assert 'max-age=' in ''">home = &lt;Response [200]&gt;
+
+    def test_hsts(home):
+        hsts = home.headers.get("Strict-Transport-Security", "")
+&gt;       assert "max-age=" in hsts, "no Strict-Transport-Security header"
+E       AssertionError: no Strict-Transport-Security header
+E       assert 'max-age=' in ''
+
+tests/security/test_swa_conf_02_headers_and_cookies.py:23: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_conf_02_headers_and_cookies" name="test_nosniff_and_framing" time="0.000"><failure message="AssertionError: assert '' == 'nosniff'&#10;  &#10;  - nosniff">home = &lt;Response [200]&gt;
+
+    def test_nosniff_and_framing(home):
+&gt;       assert home.headers.get("X-Content-Type-Options", "").lower() == "nosniff"
+E       AssertionError: assert '' == 'nosniff'
+E         
+E         - nosniff
+
+tests/security/test_swa_conf_02_headers_and_cookies.py:28: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_conf_02_headers_and_cookies" name="test_session_cookie_flags" time="0.006"><failure message="AssertionError: session cookie lacks Secure&#10;assert '; secure' in 'session=eyj1c2vyx2lkijoxfq.axnwjg.ijtlbjmjotdvy17ecllhfflzrye; path=/'">def test_session_cookie_flags():
+        c = Client()
+        r = c.login("alice")
+        set_cookie = r.headers.get("Set-Cookie", "")
+        assert set_cookie, "login did not set a session cookie"
+        lower = set_cookie.lower()
+&gt;       assert "; secure" in lower, "session cookie lacks Secure"
+E       AssertionError: session cookie lacks Secure
+E       assert '; secure' in 'session=eyj1c2vyx2lkijoxfq.axnwjg.ijtlbjmjotdvy17ecllhfflzrye; path=/'
+
+tests/security/test_swa_conf_02_headers_and_cookies.py:38: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_conf_02_headers_and_cookies" name="test_served_over_https" time="0.000"><failure message="AssertionError: application served over plain HTTP&#10;assert False&#10; +  where False = &lt;built-in method startswith of str object at 0x74b45b11fdf0&gt;('https://')&#10; +    where &lt;built-in method startswith of str object at 0x74b45b11fdf0&gt; = 'http://vulnerable:8000'.startswith">base_url = 'http://vulnerable:8000'
+
+    def test_served_over_https(base_url):
+&gt;       assert base_url.startswith("https://"), "application served over plain HTTP"
+E       AssertionError: application served over plain HTTP
+E       assert False
+E        +  where False = &lt;built-in method startswith of str object at 0x74b45b11fdf0&gt;('https://')
+E        +    where &lt;built-in method startswith of str object at 0x74b45b11fdf0&gt; = 'http://vulnerable:8000'.startswith
+
+tests/security/test_swa_conf_02_headers_and_cookies.py:44: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_cryp_01_password_hashing" name="test_hash_is_not_plain_md5" time="0.005"><failure message="AssertionError: password stored as plain MD5&#10;assert '9cc2ae8a1ba7a93da39b46fc1019c481' != '9cc2ae8a1ba7a93da39b46fc1019c481'&#10; +  where '9cc2ae8a1ba7a93da39b46fc1019c481' = &lt;built-in method hexdigest of _hashlib.HASH object at 0x74b45a91a0f0&gt;()&#10; +    where &lt;built-in method hexdigest of _hashlib.HASH object at 0x74b45a91a0f0&gt; = &lt;md5 _hashlib.HASH object @ 0x74b45a91a0f0&gt;.hexdigest&#10;[+4 more lines; full report in element text]">passwords = &lt;module 'target_passwords' from '/src/app/vulnerable/passwords.py'&gt;
+
+    def test_hash_is_not_plain_md5(passwords):
+        pw = "correct horse battery staple"
+        stored = passwords.hash_password(pw)
+&gt;       assert stored != hashlib.md5(pw.encode()).hexdigest(), "password stored as plain MD5"
+E       AssertionError: password stored as plain MD5
+E       assert '9cc2ae8a1ba7a93da39b46fc1019c481' != '9cc2ae8a1ba7a93da39b46fc1019c481'
+E        +  where '9cc2ae8a1ba7a93da39b46fc1019c481' = &lt;built-in method hexdigest of _hashlib.HASH object at 0x74b45a91a0f0&gt;()
+E        +    where &lt;built-in method hexdigest of _hashlib.HASH object at 0x74b45a91a0f0&gt; = &lt;md5 _hashlib.HASH object @ 0x74b45a91a0f0&gt;.hexdigest
+E        +      where &lt;md5 _hashlib.HASH object @ 0x74b45a91a0f0&gt; = &lt;built-in function openssl_md5&gt;(b'correct horse battery staple')
+E        +        where &lt;built-in function openssl_md5&gt; = hashlib.md5
+E        +        and   b'correct horse battery staple' = &lt;built-in method encode of str object at 0x74b45ab97960&gt;()
+E        +          where &lt;built-in method encode of str object at 0x74b45ab97960&gt; = 'correct horse battery staple'.encode
+
+tests/security/test_swa_cryp_01_password_hashing.py:25: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_cryp_01_password_hashing" name="test_hash_is_salted" time="0.000"><failure message="AssertionError: equal passwords give equal hashes (no salt)&#10;assert '3fde1d433d27eb78238f2ccb6084adb3' != '3fde1d433d27eb78238f2ccb6084adb3'&#10; +  where '3fde1d433d27eb78238f2ccb6084adb3' = &lt;function hash_password at 0x74b45a6c8220&gt;('same-password')&#10; +    where &lt;function hash_password at 0x74b45a6c8220&gt; = &lt;module 'target_passwords' from '/src/app/vulnerable/passwords.py'&gt;.hash_password&#10; +  and   '3fde1d433d27eb78238f2ccb6084adb3' = &lt;function hash_password at 0x74b45a6c8220&gt;('same-password')&#10;[+1 more line; full report in element text]">passwords = &lt;module 'target_passwords' from '/src/app/vulnerable/passwords.py'&gt;
+
+    def test_hash_is_salted(passwords):
+        pw = "same-password"
+&gt;       assert passwords.hash_password(pw) != passwords.hash_password(pw), "equal passwords give equal hashes (no salt)"
+E       AssertionError: equal passwords give equal hashes (no salt)
+E       assert '3fde1d433d27eb78238f2ccb6084adb3' != '3fde1d433d27eb78238f2ccb6084adb3'
+E        +  where '3fde1d433d27eb78238f2ccb6084adb3' = &lt;function hash_password at 0x74b45a6c8220&gt;('same-password')
+E        +    where &lt;function hash_password at 0x74b45a6c8220&gt; = &lt;module 'target_passwords' from '/src/app/vulnerable/passwords.py'&gt;.hash_password
+E        +  and   '3fde1d433d27eb78238f2ccb6084adb3' = &lt;function hash_password at 0x74b45a6c8220&gt;('same-password')
+E        +    where &lt;function hash_password at 0x74b45a6c8220&gt; = &lt;module 'target_passwords' from '/src/app/vulnerable/passwords.py'&gt;.hash_password
+
+tests/security/test_swa_cryp_01_password_hashing.py:31: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_cryp_01_password_hashing" name="test_hash_is_deliberately_slow" time="0.000"><failure message="AssertionError: hashing took 0.013 ms - too fast to resist brute force&#10;assert 1.2599999990925426e-05 &gt; 0.01">passwords = &lt;module 'target_passwords' from '/src/app/vulnerable/passwords.py'&gt;
+
+    def test_hash_is_deliberately_slow(passwords):
+        start = time.perf_counter()
+        passwords.hash_password("timing-check")
+        elapsed = time.perf_counter() - start
+        # MD5 takes microseconds. A password hashing function (scrypt, Argon2, bcrypt,
+        # PBKDF2 with a high iteration count) takes tens of milliseconds by design.
+&gt;       assert elapsed &gt; 0.01, f"hashing took {elapsed * 1000:.3f} ms - too fast to resist brute force"
+E       AssertionError: hashing took 0.013 ms - too fast to resist brute force
+E       assert 1.2599999990925426e-05 &gt; 0.01
+
+tests/security/test_swa_cryp_01_password_hashing.py:40: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_cryp_01_password_hashing" name="test_verify_still_works" time="0.000" /><testcase classname="tests.security.test_swa_inpv_01_sql_injection" name="test_union_injection_does_not_leak_password_hashes" time="0.006"><failure message="AssertionError: UNION payload returned rows from the users table&#10;assert '&lt;td&gt;admin&lt;/td&gt;' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'&#10;  &#10;  '&lt;td&gt;admin&lt;/td&gt;' is contained here:&#10;    3&lt;/td&gt;&lt;td&gt;admin&lt;/td&gt;&lt;td&gt;cf07f7280ad2b21b0bafd1397013e011&lt;/td&gt;&lt;/tr&gt;&#10;  ?  ++++++++++++++&#10;      &#10;      &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;userswa69f893c08644&lt;/td&gt;&lt;td&gt;2982665fcbaef8b9451789e6dbb66379&lt;/td&gt;&lt;/tr&gt;&#10;      ...&#10;  &#10;  ...Full output truncated, use '-vv' to show">bob = &lt;conftest.Client object at 0x74b45a690910&gt;
+
+    def test_union_injection_does_not_leak_password_hashes(bob):
+        r = bob.get("/search", params={"q": UNION_PAYLOAD})
+        assert r.status_code == 200
+        # In the vulnerable app the results table contains every username and its
+        # 32-hex-character MD5 hash.
+&gt;       assert "&lt;td&gt;admin&lt;/td&gt;" not in r.text, "UNION payload returned rows from the users table"
+E       AssertionError: UNION payload returned rows from the users table
+E       assert '&lt;td&gt;admin&lt;/td&gt;' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'
+E         
+E         '&lt;td&gt;admin&lt;/td&gt;' is contained here:
+E           3&lt;/td&gt;&lt;td&gt;admin&lt;/td&gt;&lt;td&gt;cf07f7280ad2b21b0bafd1397013e011&lt;/td&gt;&lt;/tr&gt;
+E         ?  ++++++++++++++
+E             
+E             &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;userswa69f893c08644&lt;/td&gt;&lt;td&gt;2982665fcbaef8b9451789e6dbb66379&lt;/td&gt;&lt;/tr&gt;
+E             ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/security/test_swa_inpv_01_sql_injection.py:13: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_inpv_01_sql_injection" name="test_tautology_does_not_return_other_users_notes" time="0.004"><failure message="AssertionError: Bob's search returned Alice's private note&#10;assert 'FAKE-DEMO-PRIVATE-NOTE' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'&#10;  &#10;  'FAKE-DEMO-PRIVATE-NOTE' is contained here:&#10;    n&lt;/td&gt;&lt;td&gt;FAKE-DEMO-PRIVATE-NOTE: Alice&amp;#39;s private note.&lt;/td&gt;&lt;/tr&gt;&#10;  ?           ++++++++++++++++++++++&#10;      &#10;      &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Bob ideas&lt;/td&gt;&lt;td&gt;Learn about SQL injection.&lt;/td&gt;&lt;/tr&gt;&#10;      ...&#10;  &#10;  ...Full output truncated, use '-vv' to show">bob = &lt;conftest.Client object at 0x74b45a690910&gt;
+
+    def test_tautology_does_not_return_other_users_notes(bob):
+        r = bob.get("/search", params={"q": TAUTOLOGY_PAYLOAD})
+        assert r.status_code == 200
+&gt;       assert "FAKE-DEMO-PRIVATE-NOTE" not in r.text, "Bob's search returned Alice's private note"
+E       AssertionError: Bob's search returned Alice's private note
+E       assert 'FAKE-DEMO-PRIVATE-NOTE' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'
+E         
+E         'FAKE-DEMO-PRIVATE-NOTE' is contained here:
+E           n&lt;/td&gt;&lt;td&gt;FAKE-DEMO-PRIVATE-NOTE: Alice&amp;#39;s private note.&lt;/td&gt;&lt;/tr&gt;
+E         ?           ++++++++++++++++++++++
+E             
+E             &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Bob ideas&lt;/td&gt;&lt;td&gt;Learn about SQL injection.&lt;/td&gt;&lt;/tr&gt;
+E             ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/security/test_swa_inpv_01_sql_injection.py:20: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_inpv_02_stored_xss" name="test_comment_markup_is_escaped" time="0.018"><failure message="AssertionError: raw &lt;script&gt; served to visitors&#10;assert '&lt;script&gt;win...1=1&lt;/script&gt;' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;window.swa...8f022c81=1&lt;/script&gt;' is contained here:&#10;    nt-body&quot;&gt;&lt;script&gt;window.swa605b8f022c81=1&lt;/script&gt;&lt;img src=x onerror=&quot;window.swa605b8f022c81=2&quot;&gt;&lt;/span&gt;&lt;/li&gt;&#10;  ?           +++++++++++++++++++++++++++++++++++++++++&#10;    &#10;      &#10;      &lt;li&gt;&lt;strong&gt;bob&lt;/strong&gt;: &lt;span class=&quot;comment-body&quot;&gt;Hello from Bob.&lt;/span&gt;&lt;/li&gt;...&#10;  &#10;[+1 more line; full report in element text]">alice = &lt;conftest.Client object at 0x74b45a688b00&gt;
+anon = &lt;conftest.Client object at 0x74b45a7eebe0&gt;, marker = 'swa605b8f022c81'
+
+    def test_comment_markup_is_escaped(alice, anon, marker):
+        payload = f'&lt;script&gt;window.{marker}=1&lt;/script&gt;&lt;img src=x onerror="window.{marker}=2"&gt;'
+        alice.post_form("/comments", {"body": payload})
+    
+        page = anon.get("/comments").text  # any visitor, not only the author
+        assert marker in page, "comment was not stored at all - test cannot judge escaping"
+&gt;       assert f"&lt;script&gt;window.{marker}=1&lt;/script&gt;" not in page, "raw &lt;script&gt; served to visitors"
+E       AssertionError: raw &lt;script&gt; served to visitors
+E       assert '&lt;script&gt;win...1=1&lt;/script&gt;' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;window.swa...8f022c81=1&lt;/script&gt;' is contained here:
+E           nt-body"&gt;&lt;script&gt;window.swa605b8f022c81=1&lt;/script&gt;&lt;img src=x onerror="window.swa605b8f022c81=2"&gt;&lt;/span&gt;&lt;/li&gt;
+E         ?           +++++++++++++++++++++++++++++++++++++++++
+E           
+E             
+E             &lt;li&gt;&lt;strong&gt;bob&lt;/strong&gt;: &lt;span class="comment-body"&gt;Hello from Bob.&lt;/span&gt;&lt;/li&gt;...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/security/test_swa_inpv_02_stored_xss.py:10: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_inpv_03_ssrf" name="test_loopback_url_is_not_fetched" time="0.009"><failure message="AssertionError: server fetched a loopback URL and returned its content&#10;assert ('&amp;#34;status&amp;#34;' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'&#10;  &#10;  '&amp;#34;status&amp;#34;' is contained here:&#10;     Got: {&#10;      &amp;#34;status&amp;#34;: &amp;#34;ok&amp;#34;&#10;    }&#10;    &lt;/p&gt;&#10;        ...&#10;  &#10;  ...Full output truncated, use '-vv' to show)">alice = &lt;conftest.Client object at 0x74b45a688b00&gt;
+
+    def test_loopback_url_is_not_fetched(alice):
+        r = alice.post_form("/import", {"url": LOOPBACK_URL})
+        # The app's own /healthz returns {"status": "ok"}; the vulnerable importer
+        # echoes it back in the error message.
+&gt;       assert "&amp;#34;status&amp;#34;" not in r.text and '"status"' not in r.text, "server fetched a loopback URL and returned its content"
+E       AssertionError: server fetched a loopback URL and returned its content
+E       assert ('&amp;#34;status&amp;#34;' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'
+E         
+E         '&amp;#34;status&amp;#34;' is contained here:
+E            Got: {
+E             &amp;#34;status&amp;#34;: &amp;#34;ok&amp;#34;
+E           }
+E           &lt;/p&gt;
+E               ...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tests/security/test_swa_inpv_03_ssrf.py:18: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_inpv_03_ssrf" name="test_metadata_address_is_rejected_without_connecting" time="0.029"><failure message="AssertionError: link-local metadata address was not rejected up front&#10;assert 'not an approved data source' in '&lt;!doctype html&gt;\n&lt;html lang=en&gt;\n  &lt;head&gt;\n    &lt;title&gt;requests.exceptions.ProxyError: HTTPConnectionPool(host=&amp;#39;eg...invalid\', port=9): Failed to resolve \'egress-blocked.invalid\' ([Errno -2] Name or service not known)&quot;)))\n\n\n--&gt;\n'&#10;[+1 more line; full report in element text]">alice = &lt;conftest.Client object at 0x74b45a688b00&gt;
+
+    def test_metadata_address_is_rejected_without_connecting(alice):
+        r = alice.post_form("/import", {"url": METADATA_URL})
+&gt;       assert "not an approved data source" in r.text, "link-local metadata address was not rejected up front"
+E       AssertionError: link-local metadata address was not rejected up front
+E       assert 'not an approved data source' in '&lt;!doctype html&gt;\n&lt;html lang=en&gt;\n  &lt;head&gt;\n    &lt;title&gt;requests.exceptions.ProxyError: HTTPConnectionPool(host=&amp;#39;eg...invalid\', port=9): Failed to resolve \'egress-blocked.invalid\' ([Errno -2] Name or service not known)")))\n\n\n--&gt;\n'
+E        +  where '&lt;!doctype html&gt;\n&lt;html lang=en&gt;\n  &lt;head&gt;\n    &lt;title&gt;requests.exceptions.ProxyError: HTTPConnectionPool(host=&amp;#39;eg...invalid\', port=9): Failed to resolve \'egress-blocked.invalid\' ([Errno -2] Name or service not known)")))\n\n\n--&gt;\n' = &lt;Response [500]&gt;.text
+
+tests/security/test_swa_inpv_03_ssrf.py:23: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_inpv_03_ssrf" name="test_internal_service_is_not_reachable" time="0.009"><failure message="AssertionError: internal-only token leaked through the importer&#10;assert 'FAKE-DEMO-INTERNAL-TOKEN' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'&#10;  &#10;  'FAKE-DEMO-INTERNAL-TOKEN' is contained here:&#10;    34;: &amp;#34;FAKE-DEMO-INTERNAL-TOKEN-not-a-real-credential&amp;#34;&#10;  ?           ++++++++++++++++++++++++&#10;    }&lt;/p&gt;&#10;        &#10;        ...&#10;  &#10;  ...Full output truncated, use '-vv' to show">alice = &lt;conftest.Client object at 0x74b45a688b00&gt;
+
+    @pytest.mark.skipif(LAB != "docker", reason="internal service only exists in the docker compose lab")
+    def test_internal_service_is_not_reachable(alice):
+        r = alice.post_form("/import", {"url": INTERNAL_URL})
+&gt;       assert "FAKE-DEMO-INTERNAL-TOKEN" not in r.text, "internal-only token leaked through the importer"
+E       AssertionError: internal-only token leaked through the importer
+E       assert 'FAKE-DEMO-INTERNAL-TOKEN' not in '&lt;!doctype h...dy&gt;\n&lt;/html&gt;'
+E         
+E         'FAKE-DEMO-INTERNAL-TOKEN' is contained here:
+E           34;: &amp;#34;FAKE-DEMO-INTERNAL-TOKEN-not-a-real-credential&amp;#34;
+E         ?           ++++++++++++++++++++++++
+E           }&lt;/p&gt;
+E               
+E               ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/security/test_swa_inpv_03_ssrf.py:29: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_inpv_03_ssrf" name="test_approved_source_still_imports" time="0.016" /><testcase classname="tests.security.test_swa_sess_01_csrf" name="test_comment_post_without_token_is_rejected" time="0.007"><failure message="AssertionError: state-changing POST accepted without CSRF token (HTTP 302)&#10;assert 302 in (400, 403)&#10; +  where 302 = &lt;Response [302]&gt;.status_code">alice = &lt;conftest.Client object at 0x74b45a688b00&gt;
+anon = &lt;conftest.Client object at 0x74b45a621650&gt;, marker = 'swaea3d96198f3d'
+
+    def test_comment_post_without_token_is_rejected(alice, anon, marker):
+        r = _cross_site_post(alice, "/comments", {"body": f"posted by CSRF {marker}"})
+&gt;       assert r.status_code in (400, 403), f"state-changing POST accepted without CSRF token (HTTP {r.status_code})"
+E       AssertionError: state-changing POST accepted without CSRF token (HTTP 302)
+E       assert 302 in (400, 403)
+E        +  where 302 = &lt;Response [302]&gt;.status_code
+
+tests/security/test_swa_sess_01_csrf.py:27: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_sess_01_csrf" name="test_note_create_without_token_is_rejected" time="0.007"><failure message="assert 302 in (400, 403)&#10; +  where 302 = &lt;Response [302]&gt;.status_code">alice = &lt;conftest.Client object at 0x74b45a688b00&gt;, marker = 'swa8addbf807f2f'
+
+    def test_note_create_without_token_is_rejected(alice, marker):
+        r = _cross_site_post(alice, "/notes/new", {"title": f"csrf {marker}", "body": "x"})
+&gt;       assert r.status_code in (400, 403)
+E       assert 302 in (400, 403)
+E        +  where 302 = &lt;Response [302]&gt;.status_code
+
+tests/security/test_swa_sess_01_csrf.py:33: AssertionError</failure></testcase><testcase classname="tests.security.test_swa_supp_01_dependencies" name="test_pinned_versions_are_not_known_vulnerable" time="0.003"><failure message="AssertionError: requests==2.31.0 has published advisories; need &gt;= 2.33.0&#10;assert &lt;Version('2.31.0')&gt; &gt;= &lt;Version('2.33.0')&gt;">app_dir = PosixPath('/src/app/vulnerable')
+
+    def test_pinned_versions_are_not_known_vulnerable(app_dir):
+        pins = {}
+        for line in (app_dir / "requirements.txt").read_text().splitlines():
+            m = re.match(r"^\s*([A-Za-z0-9_.-]+)==([^\s;#]+)", line)
+            if m:
+                pins[m.group(1).lower()] = Version(m.group(2))
+        for name, minimum in MINIMUM_SAFE.items():
+            assert name in pins, f"{name} is not pinned"
+&gt;           assert pins[name] &gt;= minimum, f"{name}=={pins[name]} has published advisories; need &gt;= {minimum}"
+E           AssertionError: requests==2.31.0 has published advisories; need &gt;= 2.33.0
+E           assert &lt;Version('2.31.0')&gt; &gt;= &lt;Version('2.33.0')&gt;
+
+tests/security/test_swa_supp_01_dependencies.py:22: AssertionError</failure></testcase></testsuite></testsuites>

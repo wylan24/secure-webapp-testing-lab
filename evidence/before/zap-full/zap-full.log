@@ -1,0 +1,70 @@
+Found Java version 17.0.21.1
+Available memory: 7852 MB
+Using JVM args: -Xmx1963m
+400 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+492 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+493 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+493 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+494 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Dec 09, 2026 10:31:19 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Job passiveScan-config set maxAlertsPerRule = 10
+Job alertFilter set ruleId = 40018
+Job alertFilter set newRisk = False Positive
+Job alertFilter set url = https://secure:8000/(login|import)
+Job alertFilter set urlRegex = true
+Job alertFilter set parameter = ^(username|password|url)$
+Job alertFilter set parameterRegex = true
+Job spider set context = swa
+Job spider set user = alice
+Job spider set url = ${TARGET_URL}/
+Job spider set maxDuration = 2
+Job spider set threadCount = 2
+Job passiveScan-wait set maxDuration = 5
+Job activeScan set context = swa
+Job activeScan set user = alice
+Job activeScan set maxScanDurationInMins = 15
+Job activeScan set maxRuleDurationInMins = 2
+Job activeScan set defaultStrength = medium
+Job activeScan set defaultThreshold = medium
+Job passiveScan-wait set maxDuration = 5
+Job report set template = traditional-html
+Job report set reportDir = /zap/wrk/
+Job report set reportFile = zap-full
+Job report set reportTitle = ZAP authenticated scan - ${TARGET_URL}
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk/
+Job report set reportFile = zap-full
+Job report set template = sarif-json
+Job report set reportDir = /zap/wrk/
+Job report set reportFile = zap-full-sarif
+Job passiveScan-config started
+Job passiveScan-config finished, time taken: 00:00:00
+Job alertFilter started
+Job: alertFilter Added global filter for alertId: 40018 new risk: False Positive
+Job alertFilter finished, time taken: 00:00:00
+Job spider started
+Job spider requesting URL http://vulnerable:8000
+Job spider found 44 URLs
+Job spider finished, time taken: 00:00:16
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:05
+Job activeScan started
+Job activeScan set default strength to MEDIUM
+Job activeScan set default threshold to MEDIUM
+Job activeScan set rule 40043 threshold to OFF
+Job activeScan set rule 40045 threshold to OFF
+Job activeScan finished, time taken: 00:06:31
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap-full.html
+Job report finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap-full.json
+Job report finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap-full-sarif.json
+Job report finished, time taken: 00:00:01
+Automation plan succeeded!
+exit=0

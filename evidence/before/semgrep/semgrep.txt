@@ -1,0 +1,98 @@
+                    
+                    
+┌──────────────────┐
+│ 10 Code Findings │
+└──────────────────┘
+                                  
+    /src/app/vulnerable/Dockerfile
+   ❯❯❱ dockerfile.security.missing-user.missing-user
+          ❰❰ Blocking ❱❱
+          By not specifying a USER, a program in the container may run as 'root'. This is a security hazard.
+          If an attacker can control a process running as root, they may have control over the container.   
+          Ensure that the last USER in a Dockerfile is a USER other than 'root'.                            
+          Details: https://sg.run/Gbvn                                                                      
+                                                                                                            
+           ▶▶┆ Autofix ▶ USER non-root CMD ["python", "-m", "flask", "--app", "app", "run", "--debug", "--host",
+              "0.0.0.0", "--port", "8000"]                                                                      
+            9┆ CMD ["python", "-m", "flask", "--app", "app", "run", "--debug", "--host", "0.0.0.0", "--
+               port", "8000"]                                                                          
+                              
+    /src/app/vulnerable/app.py
+    ❯❱ scanners.semgrep.swa-note-query-without-owner-check
+          ❰❰ Blocking ❱❱
+          Query on the per-user 'notes' table selects rows by id without an owner_id condition. Unless
+          ownership is checked elsewhere, any logged-in user can read or change another user's note by
+          changing the id (IDOR).                                                                     
+                                                                                                      
+          135┆ note = db.get_db().execute("SELECT * FROM notes WHERE id = ?", (note_id,)).fetchone()
+            ⋮┆----------------------------------------
+          155┆ conn.execute(
+          156┆     "UPDATE notes SET title = ?, body = ? WHERE id = ?",
+          157┆     (request.form.get("title", ""), request.form.get("body", ""), note["id"]),
+          158┆ )
+   
+    ❯❱ python.flask.security.audit.debug-enabled.debug-enabled
+          ❰❰ Blocking ❱❱
+          Detected Flask app with debug=True. Do not deploy to production with this flag enabled as it will   
+          leak sensitive information. Instead, consider using Flask configuration variables or setting 'debug'
+          using system environment variables.                                                                 
+          Details: https://sg.run/dKrd                                                                        
+                                                                                                              
+          227┆ app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8000")),
+               debug=True)                                                                                
+                                   
+    /src/app/vulnerable/importer.py
+    ❯❱ scanners.semgrep.swa-outbound-request-without-ssrf-controls
+          ❰❰ Blocking ❱❱
+          Outbound HTTP request to a URL that may come from the user, without a visible allowlist check    
+          (validate_url) and with redirects enabled. This is a Server-Side Request Forgery (SSRF) risk: the
+          server can be made to call 127.0.0.1, internal services or cloud metadata (169.254.169.254).     
+                                                                                                           
+           18┆ resp = requests.get(url, timeout=5)
+                                    
+    /src/app/vulnerable/passwords.py
+    ❯❱ python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5
+          ❰❰ Blocking ❱❱
+          Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is
+          therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.               
+          Details: https://sg.run/vYrY                                                                   
+                                                                                                         
+            8┆ return hashlib.md5(password.encode()).hexdigest()
+   
+    ❯❱ python.lang.security.audit.md5-used-as-password.md5-used-as-password
+          ❰❰ Blocking ❱❱
+          It looks like MD5 is used as a password hash. MD5 is not considered a secure password hash because  
+          it can be cracked by an attacker in a short amount of time. Use a suitable password hashing function
+          such as scrypt. You can use `hashlib.scrypt`.                                                       
+          Details: https://sg.run/5DwD                                                                        
+                                                                                                              
+            8┆ return hashlib.md5(password.encode()).hexdigest()
+   
+    ❯❱ python.lang.security.insecure-hash-algorithms-md5.insecure-hash-algorithm-md5
+          ❰❰ Blocking ❱❱
+          Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is
+          therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.               
+          Details: https://sg.run/vYrY                                                                   
+                                                                                                         
+           12┆ return stored_hash == hashlib.md5(password.encode()).hexdigest()
+   
+    ❯❱ python.lang.security.audit.md5-used-as-password.md5-used-as-password
+          ❰❰ Blocking ❱❱
+          It looks like MD5 is used as a password hash. MD5 is not considered a secure password hash because  
+          it can be cracked by an attacker in a short amount of time. Use a suitable password hashing function
+          such as scrypt. You can use `hashlib.scrypt`.                                                       
+          Details: https://sg.run/5DwD                                                                        
+                                                                                                              
+           12┆ return stored_hash == hashlib.md5(password.encode()).hexdigest()
+                                               
+    /src/app/vulnerable/templates/comments.html
+   ❯❯❱ scanners.semgrep.swa-jinja-safe-filter
+          ❰❰ Blocking ❱❱
+          The Jinja '|safe' filter turns off autoescaping. If the value can contain user or model output, this
+          is stored/reflected XSS. Remove '|safe', or sanitise the HTML with an allowlist sanitiser (e.g. nh3)
+          first.                                                                                              
+                                                                                                              
+           14┆ <li><strong>{{ c['author'] }}</strong>: <span class="comment-body">{{ c['body']|safe
+               }}</span></li>                                                                      
+
+exit=0
