@@ -1,12 +1,15 @@
 """Password hashing."""
-import hashlib
+from werkzeug.security import check_password_hash, generate_password_hash
 
 
 def hash_password(password):
-    # SWA-CRYP-01: unsalted, fast MD5. Identical passwords give identical hashes
-    # and the hash can be cracked with lookup tables or a GPU in seconds.
-    return hashlib.md5(password.encode()).hexdigest()
+    # SWA-CRYP-01 fix: Werkzeug's default is scrypt (a memory-hard, deliberately
+    # slow password hashing function) with a random 16-byte salt per password.
+    # The stored string records the method and parameters, e.g.
+    # "scrypt:32768:8:1$<salt>$<hash>", so they can be raised later.
+    return generate_password_hash(password)
 
 
 def verify_password(stored_hash, password):
-    return stored_hash == hashlib.md5(password.encode()).hexdigest()
+    # Constant-time comparison is done inside check_password_hash.
+    return check_password_hash(stored_hash, password)
