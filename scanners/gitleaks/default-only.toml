@@ -1,0 +1,5 @@
+# gitleaks default rules with NO allowlist. Used by scripts/run-all.sh to show
+# what gitleaks finds in app/vulnerable and app/secure as they are.
+# The repository-wide config with the documented allowlist is /.gitleaks.toml.
+[extend]
+useDefault = true
