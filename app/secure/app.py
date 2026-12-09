@@ -131,11 +131,14 @@ def new_note():
 
 
 def get_note(note_id):
-    note = db.get_db().execute("SELECT * FROM notes WHERE id = ?", (note_id,)).fetchone()
+    # SWA-ATHZ-01 fix: look the note up by id AND owner. A note that exists but
+    # belongs to someone else gives the same 404 as a missing note, so ids
+    # cannot be used to discover other users' notes.
+    note = db.get_db().execute(
+        "SELECT * FROM notes WHERE id = ? AND owner_id = ?", (note_id, g.user["id"])
+    ).fetchone()
     if note is None:
         abort(404)
-    # SWA-ATHZ-01: no ownership check. Any logged-in user can read or edit any
-    # note by changing the number in the URL.
     return note
 
 
