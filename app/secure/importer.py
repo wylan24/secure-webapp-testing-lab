@@ -4,7 +4,7 @@ import io
 import ipaddress
 import os
 import socket
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 import requests
 
@@ -17,13 +17,19 @@ class ImportFailed(Exception):
 
 
 def allowed_origins():
-    """Approved data sources, e.g. IMPORT_ALLOWED_ORIGINS="http://datasource:8080"."""
-    origins = set()
+    """Approved data sources, e.g. IMPORT_ALLOWED_ORIGINS="http://datasource:8080".
+
+    Returns {(scheme, host, port): "scheme://host:port"}. The value is built from the
+    administrator's setting, never from user input.
+    """
+    origins = {}
     for item in os.environ.get("IMPORT_ALLOWED_ORIGINS", "").split(","):
         item = item.strip()
         if item:
             p = urlsplit(item)
-            origins.add((p.scheme.lower(), (p.hostname or "").lower(), p.port or DEFAULT_PORTS.get(p.scheme.lower())))
+            scheme, host = p.scheme.lower(), (p.hostname or "").lower()
+            port = p.port or DEFAULT_PORTS.get(scheme)
+            origins[(scheme, host, port)] = f"{scheme}://{host}:{port}"
     return origins
 
 
@@ -43,7 +49,8 @@ def validate_url(url):
     except ValueError as exc:
         raise ImportFailed("That is not a valid URL.") from exc
     host = (parts.hostname or "").lower()
-    if parts.username or parts.password or (parts.scheme.lower(), host, port) not in allowed_origins():
+    origin = allowed_origins().get((parts.scheme.lower(), host, port))
+    if parts.username or parts.password or origin is None:
         raise ImportFailed("This URL is not an approved data source.")
 
     # Step 2: resolve the name and check every address it resolves to.
@@ -55,13 +62,21 @@ def validate_url(url):
         if _is_forbidden_address(ipaddress.ip_address(info[4][0])):
             raise ImportFailed("This URL is not an approved data source.")
 
+    # Step 3: build the URL that is fetched from the approved origin (admin
+    # setting) plus the user's path and query, re-encoded. The user's own string
+    # is never passed to the HTTP library, so a parser difference between
+    # urlsplit() and the HTTP library cannot change the host that is contacted.
+    path = quote(parts.path or "/", safe="/-._~%")
+    query = quote(parts.query, safe="=&-._~%")
+    return origin + path + (f"?{query}" if query else "")
+
 
 def fetch(url):
-    validate_url(url)
+    safe_url = validate_url(url)
     try:
-        # Step 3: no redirects (a redirect could point to an internal address),
+        # Step 4: no redirects (a redirect could point to an internal address),
         # short timeouts, and a size cap.
-        with requests.get(url, timeout=(3, 5), allow_redirects=False, stream=True) as resp:
+        with requests.get(safe_url, timeout=(3, 5), allow_redirects=False, stream=True) as resp:
             if resp.is_redirect or resp.status_code != 200:
                 raise ImportFailed("Could not fetch the URL.")
             data = b""
@@ -78,7 +93,7 @@ def parse_csv(text):
     rows = []
     for record in csv.DictReader(io.StringIO(text)):
         if "name" not in record or "value" not in record:
-            # Step 4: do not echo the fetched content back to the user.
+            # Step 5: do not echo the fetched content back to the user.
             raise ImportFailed("CSV must have 'name' and 'value' columns.")
         rows.append((record["name"], record["value"]))
     return rows
