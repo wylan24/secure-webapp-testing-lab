@@ -32,5 +32,6 @@ It reported no vulnerability in the fixed app and gave a short verdict per fix. 
 useful output was the list of residual risks below the reporting bar (DNS rebinding
 window in the importer, username enumeration at registration, limiter behind a proxy),
 which were then written into the test case pages. It did not find the transitive
-dependency advisories; OSV-Scanner did. It is a reviewer's aid, not a replacement for
+dependency advisories (OSV-Scanner did), and it judged the importer's reliance on two URL
+parsers safe, where CodeQL flagged it and the code was changed. It is a reviewer's aid, not a replacement for
 the checklist or the tools.

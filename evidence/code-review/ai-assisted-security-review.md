@@ -58,3 +58,14 @@ false-positive filtering stage had nothing to filter.
 | `/register` says "That username is taken." (username enumeration at registration) | **True, low.** Not introduced by the fixes and not covered by any test. Accepted for this lab and listed under "Known limitations" in the README. |
 | Rate-limit key uses the socket address with no proxy handling | True. Behind a reverse proxy, configure `ProxyFix` so the limiter sees the client IP. |
 | HSTS `includeSubDomains` on localhost | Harmless in the lab. |
+
+## Addendum (2026-12-10, manual): what this review missed
+
+In the first GitHub Actions run, CodeQL reported `py/full-ssrf` (critical) in
+`app/secure/importer.py`: the user's URL string was passed to `requests.get()` after the
+allowlist check. The AI-assisted review above considered parser differences between
+`urlsplit()` and urllib3 and judged them not exploitable. That judgement may well be
+right for the cases it tried, but the design relied on two parsers agreeing. The
+importer now fetches a URL rebuilt from the approved origin, so the question no longer
+depends on parser behaviour. See [`scanners/codeql/triage.md`](../../scanners/codeql/triage.md)
+and SWA-INPV-03.

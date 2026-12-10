@@ -138,9 +138,10 @@ docs/               01 to 07, WSTG-style documentation
   allowlist check; username enumeration on `/register` ("That username is taken.");
   the login limiter keeps counters in process memory and does not handle a reverse
   proxy; the TLS key is generated into the image.
-- **CodeQL** runs only in GitHub Actions; it has not been run yet because the
-  repository has not been pushed.
-- **CI** (`.github/workflows/security.yml`) has not run yet for the same reason.
+- **CodeQL** runs only in GitHub Actions, so its results are not in `evidence/`. It
+  found a full-SSRF weakness in the secure importer that no other tool reported; that
+  was fixed, and the remaining partial-SSRF result is accepted in
+  [`scanners/codeql/triage.md`](scanners/codeql/triage.md).
 - **SWA-AI-01** (AI output rendered as HTML, optional) is not implemented.
 - The report itself (`.docx`) is not in this repository; see [`docs/report/`](docs/report/).
 
@@ -151,7 +152,8 @@ docs/               01 to 07, WSTG-style documentation
 dispatch), uploads the evidence as an artifact and SARIF to code scanning, and fails
 if the secure app has any high or medium finding, any failing security test, or if
 gitleaks finds a secret in the Git history. Findings on the vulnerable app are
-expected and never fail the build. A CodeQL job runs as well.
+expected and never fail the build. A CodeQL job runs as well and fails the build on any
+CodeQL result in `app/secure/` that is not accepted in `scanners/codeql/triage.md`.
 
 ## Licence
 

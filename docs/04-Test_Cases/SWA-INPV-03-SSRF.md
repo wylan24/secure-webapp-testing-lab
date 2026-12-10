@@ -66,15 +66,28 @@ URLs into the import field could not have shown an SSRF to an external host anyw
 
 ## Remediation
 
-Fix commit [`804cb80`](../../../../commit/804cb80).
-[`app/secure/importer.py:37-74`](../../app/secure/importer.py#L37-L74)
+Fix commit [`804cb80`](../../../../commit/804cb80), with a follow-up after CodeQL
+(see below). [`app/secure/importer.py:43-89`](../../app/secure/importer.py#L43-L89)
 
 1. Allowlist of approved `scheme + host + port` combinations from
    `IMPORT_ALLOWED_ORIGINS` (compose sets `http://datasource:8080`). No `user:pass@`.
 2. Resolve the host and refuse loopback, link-local, unspecified, multicast and
    reserved addresses.
-3. `allow_redirects=False`, timeouts `(3, 5)`, 1 MB cap.
-4. Generic error messages; fetched content is never echoed.
+3. Fetch a URL **rebuilt** from the approved origin (administrator setting) plus the
+   user's path and query, percent-encoded. The user's own string never reaches
+   `requests`.
+4. `allow_redirects=False`, timeouts `(3, 5)`, 1 MB cap.
+5. Generic error messages; fetched content is never echoed.
+
+**Follow-up found by CodeQL.** The first version passed the user's string to
+`requests.get()` after `validate_url()` had checked it. In the first GitHub Actions run
+CodeQL reported `py/full-ssrf` (critical): a function that raises on bad input is not a
+guard it recognises, and two URL parsers (`urlsplit` for the check, urllib3 for the
+request) reading the same string is a real weakness. Step 3 was added in response.
+CodeQL then reported `py/partial-ssrf` (the user chooses the path on the approved host),
+which is the feature and is accepted in
+[`scanners/codeql/triage.md`](../../scanners/codeql/triage.md). None of the other tools,
+nor the AI-assisted review, flagged this.
 
 Residual risk: the name is resolved twice (once in `validate_url`, once by
 `requests`). Someone who controls DNS for an allowlisted name could use DNS rebinding.
@@ -92,7 +105,7 @@ security tests fail on app/vulnerable; all four pass on app/secure.
 
 ## Tools
 
-Semgrep (custom rule), pytest, manual review. ZAP: not run for SSRF (OAST disabled).
+Semgrep (custom rule), CodeQL (CI), pytest, manual review. ZAP: no SSRF rule in this image.
 
 ## References
 
