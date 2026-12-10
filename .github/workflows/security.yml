@@ -78,8 +78,8 @@ jobs:
           grep -q '^exit=0$' evidence/repo/gitleaks-history.txt
 
   codeql:
-    # Optional extra SAST. Code scanning works on public repositories; private
-    # repositories need GitHub Advanced Security.
+    # Extra SAST. Code scanning works on public repositories; private
+    # repositories need GitHub Advanced Security. Gated like the other tools.
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -94,3 +94,24 @@ jobs:
       - uses: github/codeql-action/analyze@v4
         with:
           category: codeql
+          output: codeql-results
+
+      - name: Upload CodeQL SARIF as artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-${{ github.sha }}
+          path: codeql-results/
+
+      # Gate: CodeQL results in app/vulnerable are expected; any result in
+      # app/secure fails the build (same rule as the scanners in run-all.sh).
+      - name: Gate - no CodeQL results in app/secure
+        run: |
+          n=$(jq '[.runs[].results[]
+                   | select(.locations[0].physicalLocation.artifactLocation.uri | startswith("app/secure/"))
+                   | select((.suppressions // []) | length == 0)] | length' codeql-results/*.sarif)
+          jq -r '.runs[].results[]
+                 | select(.locations[0].physicalLocation.artifactLocation.uri | startswith("app/secure/"))
+                 | "\(.ruleId) \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)"' codeql-results/*.sarif
+          echo "CodeQL results in app/secure: $n"
+          test "$n" -eq 0
