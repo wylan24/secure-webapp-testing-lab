@@ -108,4 +108,4 @@ For each finding:
 | Evidence | `evidence/before/pytest/pytest.txt` (`test_other_user_cannot_read_note`, `test_other_user_cannot_edit_note` fail) |
 | Impact | Disclosure and tampering of every user's private notes. |
 | Recommendation | Query by id **and** owner (`WHERE id = ? AND owner_id = ?`), return 404 for notes the user does not own. OWASP Authorization Cheat Sheet. |
-| Verification | Fixed in commit `6ded443`; both tests pass in `evidence/after/pytest/`. |
+| Verification | Fixed in commit `a559c39`; both tests pass in `evidence/after/pytest/`. |

@@ -47,7 +47,7 @@ ZAP's passive rule 10202 (Absence of Anti-CSRF Tokens) reports forms without a t
 ## Evidence
 
 
-Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
+Final evidence run of 2026-12-10, commit `1328761` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
 
 | Tool | Before (app/vulnerable) | After (app/secure) | Raw output |
 |---|---|---|---|
@@ -63,7 +63,7 @@ tool reported the missing protection.
 
 Flask-WTF `CSRFProtect` requires a per-session token on every POST, and each form
 includes it. `SameSite=Lax` on the cookie (SWA-CONF-02) is a second layer. Logout is a
-POST so it is covered too. Fix commit [`5ca10fd`](../../../../commit/5ca10fd).
+POST so it is covered too. Fix commit [`39fc52e`](../../../../commit/39fc52e).
 
 [`app/secure/app.py:55`](../../app/secure/app.py#L55), every form:
 

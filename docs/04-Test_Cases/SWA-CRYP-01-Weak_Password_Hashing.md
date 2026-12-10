@@ -47,7 +47,7 @@ same for two users with the same password.
 ## Evidence
 
 
-Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
+Final evidence run of 2026-12-10, commit `1328761` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
 
 | Tool | Before (app/vulnerable) | After (app/secure) | Raw output |
 |---|---|---|---|
@@ -63,7 +63,7 @@ MD5 use. No dynamic tool can see how passwords are stored.
 
 Werkzeug's `generate_password_hash` (scrypt with a random 16-byte salt by default in
 Werkzeug 3.x) and `check_password_hash` (constant-time compare). Fix commit
-[`43fe120`](../../../../commit/43fe120).
+[`9cbcabe`](../../../../commit/9cbcabe).
 
 [`app/secure/passwords.py:10`](../../app/secure/passwords.py#L10), [`:15`](../../app/secure/passwords.py#L15)
 

@@ -30,12 +30,12 @@ requests==2.31.0
 pip-audit reported PYSEC-2026-1873, PYSEC-2026-1872 and PYSEC-2026-2275 for requests
 2.31.0 (fixed in 2.32.0, 2.32.4 and 2.33.0).
 
-**What the first fix missed.** The first fix ([`8e6e337`](../../../../commit/8e6e337))
+**What the first fix missed.** The first fix ([`8546ddf`](../../../../commit/8546ddf))
 upgraded only `requests`. pip-audit runs with `--no-deps` here, so it checked only the
 seven direct pins and reported nothing. OSV-Scanner resolves the transitive tree and
 found advisories in `certifi 2026.7.22` (PYSEC-2026-4320) and `idna 3.9`
 (PYSEC-2026-215) in the "after" run. The second fix
-([`59ccdae`](../../../../commit/59ccdae)) pins the whole tree with hashes. Running two
+([`2faca6b`](../../../../commit/2faca6b)) pins the whole tree with hashes. Running two
 SCA tools found what one missed.
 
 **Manual.** Code review checklist items F1 and F2.
@@ -43,7 +43,7 @@ SCA tools found what one missed.
 ## Evidence
 
 
-Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
+Final evidence run of 2026-12-10, commit `1328761` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
 
 | Tool | Before (app/vulnerable) | After (app/secure) | Raw output |
 |---|---|---|---|

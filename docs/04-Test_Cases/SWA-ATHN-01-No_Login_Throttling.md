@@ -33,7 +33,7 @@ ZAP's fuzzer or Burp Intruder can do it manually.
 ## Evidence
 
 
-Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
+Final evidence run of 2026-12-10, commit `1328761` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
 
 | Tool | Before (app/vulnerable) | After (app/secure) | Raw output |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Flask-Limiter allows 5 failed attempts per username and 20 per client IP per min
 then answers HTTP 429. Only failed attempts (HTTP 401) count, and the window is
 short, so an attacker cannot lock a real user out for long. Unknown usernames are
 checked against a dummy hash so response time does not reveal which accounts exist.
-Fix commit [`5fc944d`](../../../../commit/5fc944d).
+Fix commit [`38981ac`](../../../../commit/38981ac).
 
 [`app/secure/app.py:165-181`](../../app/secure/app.py#L165-L181)
 

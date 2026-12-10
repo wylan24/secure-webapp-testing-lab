@@ -47,7 +47,7 @@ two-user test (manual, Burp Autorize-style, or the pytest below).
 ## Evidence
 
 
-Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
+Final evidence run of 2026-12-10, commit `1328761` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
 
 | Tool | Before (app/vulnerable) | After (app/secure) | Raw output |
 |---|---|---|---|
@@ -63,7 +63,7 @@ parameterised and looks correct.
 
 Look the note up by id **and** owner, and return 404 (not 403) for someone else's note
 so ids do not reveal which notes exist. Fix commits
-[`6ded443`](../../../../commit/6ded443) and [`f5948de`](../../../../commit/f5948de)
+[`a559c39`](../../../../commit/a559c39) and [`50ea4cc`](../../../../commit/50ea4cc)
 (UPDATE also scoped to the owner).
 
 [`app/secure/app.py:205-214`](../../app/secure/app.py#L205-L214), [`:229-233`](../../app/secure/app.py#L229-L233)

@@ -53,7 +53,7 @@ the leaked key (`itsdangerous`, same as Flask) and open `/`.
 ## Evidence
 
 
-Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
+Final evidence run of 2026-12-10, commit `1328761` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
 
 | Tool | Before (app/vulnerable) | After (app/secure) | Raw output |
 |---|---|---|---|
@@ -78,7 +78,7 @@ Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.jso
 The key comes from the `SECRET_KEY` environment variable, or a random 32-byte value if
 it is not set (sessions then end at restart, which is safe). The container runs
 gunicorn as a non-root user, and 404/500 errors render a generic page; details go to
-the server log. Fix commit [`7649d1e`](../../../../commit/7649d1e).
+the server log. Fix commit [`f89271a`](../../../../commit/f89271a).
 
 [`app/secure/app.py:24`](../../app/secure/app.py#L24), [`:71-79`](../../app/secure/app.py#L71-L79),
 [`app/secure/Dockerfile`](../../app/secure/Dockerfile)
@@ -101,7 +101,7 @@ app/vulnerable and pass on app/secure.
 During the first Docker run the forging test passed on app/vulnerable by mistake:
 the `requests` cookie jar does not send a cookie to a host name without a dot (the
 compose service name `vulnerable`). The test now sends the cookie header directly
-(commit [`c5fb4f9`](../../../../commit/c5fb4f9)). This is a reminder to check that a
+(commit [`cde6af4`](../../../../commit/cde6af4)). This is a reminder to check that a
 security test can fail before trusting a pass.
 
 ## Tools

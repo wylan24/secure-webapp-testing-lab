@@ -50,7 +50,7 @@ ZAP's active SQL injection rule (40018) tests this page during the authenticated
 ## Evidence
 
 
-Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
+Final evidence run of 2026-12-10, commit `1328761` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
 
 | Tool | Before (app/vulnerable) | After (app/secure) | Raw output |
 |---|---|---|---|
@@ -67,7 +67,7 @@ caused by the rate limiter; see [`scanners/zap/triage.md`](../../scanners/zap/tr
 ## Remediation
 
 Use a parameterised query. The database driver sends `q` as data, so quotes in it
-cannot change the statement. Fix commit [`bfdab84`](../../../../commit/bfdab84).
+cannot change the statement. Fix commit [`daba78c`](../../../../commit/daba78c).
 
 [`app/secure/app.py:247-248`](../../app/secure/app.py#L247-L248)
 

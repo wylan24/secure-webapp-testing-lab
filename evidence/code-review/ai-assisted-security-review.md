@@ -8,12 +8,12 @@
 
 ## Scope and method
 
-- Diff reviewed: `git diff e872347 f5948de -- app/secure docker-compose.yml`.
-  Commit `e872347` is an exact copy of `app/vulnerable`, so this diff contains only
+- Diff reviewed: `git diff bb3f8ac 50ea4cc -- app/secure docker-compose.yml`.
+  Commit `bb3f8ac` is an exact copy of `app/vulnerable`, so this diff contains only
   the security fixes.
 - `/security-review` reviews the diff against a base branch. Because the repository
   had no remote yet, a temporary local ref `refs/remotes/origin/HEAD` was pointed at
-  `e872347` for the run and deleted afterwards.
+  `bb3f8ac` for the run and deleted afterwards.
 - Reporting bar used by the tool: only issues with more than 80% confidence of real
   exploitability; denial of service, rate-limit tuning and outdated libraries are
   out of scope for this command (they are covered by other tools here).

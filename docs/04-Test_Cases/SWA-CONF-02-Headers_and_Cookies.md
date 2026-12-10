@@ -45,7 +45,7 @@ SameSite) and HSTS (10035, HTTPS only).
 ## Evidence
 
 
-Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
+Final evidence run of 2026-12-10, commit `1328761` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
 
 | Tool | Before (app/vulnerable) | After (app/secure) | Raw output |
 |---|---|---|---|
@@ -60,7 +60,7 @@ because it is served over plain HTTP, where HSTS does not apply; the regression 
 
 ## Remediation
 
-Fix commit [`d9a54f9`](../../../../commit/d9a54f9).
+Fix commit [`abfbd3c`](../../../../commit/abfbd3c).
 [`app/secure/app.py:31-53`](../../app/secure/app.py#L31-L53), [`:87-93`](../../app/secure/app.py#L87-L93)
 
 ```python

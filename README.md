@@ -33,7 +33,7 @@ accounts). The secure app uses a self-signed certificate; your browser will warn
 
 ## Results
 
-Final evidence run: 2026-12-09, commit `89ff5a3`, all tools run inside Docker on Windows 11 (Docker Desktop).
+Final evidence run: 2026-12-10, commit `1328761`, all tools run inside Docker on Windows 11 (Docker Desktop).
 
 **Findings per tool** (ZAP: distinct alert types; pytest: failing security tests)
 

@@ -3,7 +3,7 @@
   "app": "app/vulnerable",
   "target_url": "http://vulnerable:8000",
   "date_utc": "2026-12-10T12:28:13Z",
-  "git_commit": "aced8c50ad9faa660db850a4aed00227fe661ced",
+  "git_commit": "1328761adf262b708d953476f1a702c3c07bb88e",
   "git_dirty": false,
   "tools": {
     "semgrep": "1.189.0",

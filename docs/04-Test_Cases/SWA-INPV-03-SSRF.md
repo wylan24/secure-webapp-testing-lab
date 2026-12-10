@@ -52,7 +52,7 @@ traffic leaves the machine. ZAP therefore does not test SSRF in this lab.
 ## Evidence
 
 
-Final evidence run of 2026-12-09, commit `89ff5a3` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
+Final evidence run of 2026-12-10, commit `1328761` (see `evidence/*/RUN_INFO.json` for tool versions). Only tools that reported something for this flaw are listed; the rest reported nothing.
 
 | Tool | Before (app/vulnerable) | After (app/secure) | Raw output |
 |---|---|---|---|
@@ -66,7 +66,7 @@ URLs into the import field could not have shown an SSRF to an external host anyw
 
 ## Remediation
 
-Fix commit [`804cb80`](../../../../commit/804cb80), with a follow-up after CodeQL
+Fix commit [`11f732a`](../../../../commit/11f732a), with a follow-up after CodeQL
 (see below). [`app/secure/importer.py:43-89`](../../app/secure/importer.py#L43-L89)
 
 1. Allowlist of approved `scheme + host + port` combinations from
