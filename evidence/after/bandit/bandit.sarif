@@ -12,13 +12,13 @@
       "invocations": [
         {
           "executionSuccessful": true,
-          "endTimeUtc": "2026-12-09T22:39:39Z"
+          "endTimeUtc": "2026-12-10T12:29:35Z"
         }
       ],
       "properties": {
         "metrics": {
           "_totals": {
-            "loc": 376,
+            "loc": 385,
             "nosec": 0,
             "skipped_tests": 0,
             "SEVERITY.UNDEFINED": 0,
@@ -57,7 +57,7 @@
             "CONFIDENCE.HIGH": 0
           },
           "app/secure/importer.py": {
-            "loc": 60,
+            "loc": 69,
             "nosec": 0,
             "skipped_tests": 0,
             "SEVERITY.UNDEFINED": 0,

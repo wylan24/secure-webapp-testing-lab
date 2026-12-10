@@ -1,12 +1,12 @@
 Found Java version 17.0.21.1
 Available memory: 7852 MB
 Using JVM args: -Xmx1963m
-400 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
-492 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
-493 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
-493 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
-494 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
-Dec 09, 2026 10:31:19 PM java.util.prefs.FileSystemPreferences$1 run
+701 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+880 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+881 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+882 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+884 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Dec 10, 2026 12:21:47 PM java.util.prefs.FileSystemPreferences$1 run
 INFO: Created user preferences directory.
 Job passiveScan-config set maxAlertsPerRule = 10
 Job alertFilter set ruleId = 40018
@@ -46,7 +46,7 @@ Job alertFilter finished, time taken: 00:00:00
 Job spider started
 Job spider requesting URL http://vulnerable:8000
 Job spider found 44 URLs
-Job spider finished, time taken: 00:00:16
+Job spider finished, time taken: 00:00:19
 Job passiveScan-wait started
 Job passiveScan-wait finished, time taken: 00:00:05
 Job activeScan started
@@ -54,7 +54,7 @@ Job activeScan set default strength to MEDIUM
 Job activeScan set default threshold to MEDIUM
 Job activeScan set rule 40043 threshold to OFF
 Job activeScan set rule 40045 threshold to OFF
-Job activeScan finished, time taken: 00:06:31
+Job activeScan finished, time taken: 00:05:48
 Job passiveScan-wait started
 Job passiveScan-wait finished, time taken: 00:00:00
 Job report started

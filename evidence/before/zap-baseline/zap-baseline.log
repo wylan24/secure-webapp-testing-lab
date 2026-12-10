@@ -66,20 +66,20 @@ WARN-NEW: X-Content-Type-Options Header Missing [10021] x 5
 	http://vulnerable:8000 (200 OK)
 	http://vulnerable:8000/ (200 OK)
 	http://vulnerable:8000/comments (200 OK)
-	http://vulnerable:8000/login (200 OK)
+	http://vulnerable:8000/register (200 OK)
 	http://vulnerable:8000/static/style.css (200 OK)
 WARN-NEW: Server Leaks Version Information via "Server" HTTP Response Header Field [10036] x 5 
 	http://vulnerable:8000 (200 OK)
-	http://vulnerable:8000/comments (200 OK)
-	http://vulnerable:8000/robots.txt (404 Not Found)
+	http://vulnerable:8000/register (200 OK)
 	http://vulnerable:8000/sitemap.xml (404 Not Found)
 	http://vulnerable:8000/static/style.css (200 OK)
+	http://vulnerable:8000/x (404 Not Found)
 WARN-NEW: Content Security Policy (CSP) Header Not Set [10038] x 5 
 	http://vulnerable:8000 (200 OK)
 	http://vulnerable:8000/register (200 OK)
 	http://vulnerable:8000/robots.txt (404 Not Found)
 	http://vulnerable:8000/sitemap.xml (404 Not Found)
-	http://vulnerable:8000/login (401 Unauthorized)
+	http://vulnerable:8000/x (404 Not Found)
 WARN-NEW: Authentication Request Identified [10111] x 1 
 	http://vulnerable:8000/login (401 Unauthorized)
 WARN-NEW: Absence of Anti-CSRF Tokens [10202] x 4 

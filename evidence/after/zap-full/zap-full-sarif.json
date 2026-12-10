@@ -37,7 +37,7 @@
                    "target": "https:\/\/secure:8000",
                    "method": "GET",
                    "headers": {
-                       "Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axnY9A.6Dhdi7uVJkeO1cqh2arq4XR151w",
+                       "Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axqbeg.rZxUfUoof1rUqDRlCBMTQbOr_Y4",
                        "cache-control" : "no-cache",
                        "host" : "secure:8000",
                        "pragma" : "no-cache",
@@ -55,23 +55,23 @@
                    "headers": {
                        "Cache-Control" : "no-store",
                        "Connection" : "keep-alive",
-                       "Content-Length" : "1085",
+                       "Content-Length" : "1211",
                        "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:58 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:56 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnY-g.OOTOUUdiHi29_AiHy5KfNelHWVw; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZDJiNDIyZDI0MTAzMWEwMDk2YTcyMWIyM2I5YTRjNWIzYjZmMjQ5ZiIsInVzZXJfaWQiOjF9.axqbgA.TjYSLLiCIwPAfHlvXsKsfTD9yRg; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnY-g.oatilqyNmHaBrqlCMx-hDFKFmQA\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swab7f900377b80<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swab1cbe7a7a8bf<\/a><\/li>\n  \n  <\/ul>\n\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImQyYjQyMmQyNDEwMzFhMDA5NmE3MjFiMjNiOWE0YzViM2I2ZjI0OWYi.axqbgA.2wTTxNB_9C5zTjV6ktcYKU_P31M\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swabfb3a0bb6a53<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swad674b8559f3f<\/a><\/li>\n  \n    <li><a href=\"\/notes\/7\">private swa51d578234213<\/a><\/li>\n  \n    <li><a href=\"\/notes\/8\">private swa28dc4bc79b40<\/a><\/li>\n  \n  <\/ul>\n\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -114,7 +114,7 @@
                        "Accept" : "text\/html,application\/xhtml+xml,application\/xml;q=0.9,*\/*;q=0.8",
                        "Accept-Language" : "en-US,en;q=0.9",
                        "Connection" : "keep-alive",
-                       "Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axnY9A.6Dhdi7uVJkeO1cqh2arq4XR151w",
+                       "Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axqbeg.rZxUfUoof1rUqDRlCBMTQbOr_Y4",
                        "Host" : "secure:8000",
                        "Priority" : "u=0, i",
                        "Referer" : "https:\/\/secure:8000\/login",
@@ -137,97 +137,23 @@
                    "headers": {
                        "Cache-Control" : "no-store",
                        "Connection" : "keep-alive",
-                       "Content-Length" : "1085",
+                       "Content-Length" : "1211",
                        "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:52 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:50 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiNTFmMjNkYzg3MjA1YmJhZDViMzFmMWFjYTBmZjA1Mjg0MzA2ZWQxNSIsInVzZXJfaWQiOjF9.axnY9A.5vgFXFv-G5itWIZxHDvLVSEe5W4; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiYTE3ZjE2YjEwMjdjYTBmMTczYWFiYzgxOTBiYWQyN2MyNDY1Y2JmYSIsInVzZXJfaWQiOjF9.axqbeg.BC0NSZo3T0u6-6-6QaYoQ9Ub0rg; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjUxZjIzZGM4NzIwNWJiYWQ1YjMxZjFhY2EwZmYwNTI4NDMwNmVkMTUi.axnY9A.LJ0-aJLlJum-il1D8koZlD3kjUs\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swab7f900377b80<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swab1cbe7a7a8bf<\/a><\/li>\n  \n  <\/ul>\n\n\n  <\/main>\n<\/body>\n<\/html>"
-                   },
-                   "noResponseReceived": false
-               }
-            },
-            {
-               "level": "none",
-               "locations": [
-                  {
-                     "physicalLocation": {
-                        "artifactLocation": {
-                           "uri": "https:\/\/secure:8000\/comments"
-                        },
-                        
-                        "region": {
-                           "startLine": 1,
-                           
-                           "properties" : { 
-                               "startLineFailure" : "Resolved invalid start line: 0 - used fallback value instead."
-                            }, 
-                           "snippet": {
-                               "text": "no-store"
-                           }
-                        }
-                     },
-                     "properties": {
-                         "attack": ""
-                     }
-                  }
-               ],
-               "message": {
-                  "text": "The cache-control header has not been set properly or is missing, allowing the browser and proxies to cache content. For static assets like css, js, or image files this might be intended, however, the resources should be reviewed to ensure that no sensitive content will be cached."
-               },
-               "ruleId": "10015",
-               "webRequest": {
-                   "protocol": "HTTP",
-                   "version": "1.1",
-                   "target": "https:\/\/secure:8000\/comments",
-                   "method": "GET",
-                   "headers": {
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnY-g.OOTOUUdiHi29_AiHy5KfNelHWVw",
-                       "cache-control" : "no-cache",
-                       "host" : "secure:8000",
-                       "pragma" : "no-cache",
-                       "referer" : "https:\/\/secure:8000\/",
-                       "user-agent" : ""
-                   },
-                   "body": {
-                       
-                   }
-               },
-               "webResponse": {
-                   "statusCode": 200,
-                   "reasonPhrase": "OK",
-                   "protocol": "HTTP",
-                   "version": "1.1",
-                   "headers": {
-                       "Cache-Control" : "no-store",
-                       "Connection" : "keep-alive",
-                       "Content-Length" : "1500",
-                       "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
-                       "Content-Type" : "text\/html; charset=utf-8",
-                       "Cross-Origin-Opener-Policy" : "same-origin",
-                       "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:58 GMT",
-                       "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
-                       "Referrer-Policy" : "same-origin",
-                       "Server" : "gunicorn",
-                       "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
-                       "Vary" : "Cookie",
-                       "X-Content-Type-Options" : "nosniff",
-                       "X-Frame-Options" : "DENY"
-                   },
-                   "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Public comments<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnY-g.oatilqyNmHaBrqlCMx-hDFKFmQA\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Public comments<\/h1>\n\n<form method=\"post\" action=\"\/comments\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnY-g.oatilqyNmHaBrqlCMx-hDFKFmQA\">\n  <label>Comment <textarea name=\"body\" rows=\"3\" required><\/textarea><\/label>\n  <button type=\"submit\">Post<\/button>\n<\/form>\n\n<ul id=\"comments\">\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;script\u0026gt;window.swadf156377ca53=1\u0026lt;\/script\u0026gt;\u0026lt;img src=x onerror=\u0026#34;window.swadf156377ca53=2\u0026#34;\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>bob<\/strong>: <span class=\"comment-body\">Hello from Bob.<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">Welcome to the public comment board.<\/span><\/li>\n\n<\/ul>\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImExN2YxNmIxMDI3Y2EwZjE3M2FhYmM4MTkwYmFkMjdjMjQ2NWNiZmEi.axqbeg.m24J418iPvRzvgbEkRU5s3wMHC4\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swabfb3a0bb6a53<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swad674b8559f3f<\/a><\/li>\n  \n    <li><a href=\"\/notes\/7\">private swa51d578234213<\/a><\/li>\n  \n    <li><a href=\"\/notes\/8\">private swa28dc4bc79b40<\/a><\/li>\n  \n  <\/ul>\n\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -296,18 +222,18 @@
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:46 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:44 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiNTY2OThmZjBjNjBjOTllZmU4MzlkN2Q2YmRmODMyM2U0YmNkYzliYyJ9.axnY7g._KaVrXmwC69HlmvDBYu8rvtu8aM; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZjVhNjNkYzllMWI1MDYyYzNiZWQ3NzkwNjZiOWNhMmMxYmI4MDcxNCJ9.axqbdA.ruJY0Qn3gmiNclJ_4pNcrdmQy0c; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Log in<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/login\">Log in<\/a>\n      <a href=\"\/register\">Register<\/a>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Log in<\/h1>\n<form method=\"post\" action=\"\/login\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"IjU2Njk4ZmYwYzYwYzk5ZWZlODM5ZDdkNmJkZjgzMjNlNGJjZGM5YmMi.axnY7g.NVmsCOHXjMszz0HtVTPEpC8l4Ag\">\n  <label>Username <input name=\"username\" autocomplete=\"username\" required><\/label>\n  <label>Password <input name=\"password\" type=\"password\" autocomplete=\"current-password\" required><\/label>\n  <button type=\"submit\">Log in<\/button>\n<\/form>\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Log in<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/login\">Log in<\/a>\n      <a href=\"\/register\">Register<\/a>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Log in<\/h1>\n<form method=\"post\" action=\"\/login\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"ImY1YTYzZGM5ZTFiNTA2MmMzYmVkNzc5MDY2YjljYTJjMWJiODA3MTQi.axqbdA.YaKIVlCmNBCrcKgcijsZmyUZHNY\">\n  <label>Username <input name=\"username\" autocomplete=\"username\" required><\/label>\n  <label>Password <input name=\"password\" type=\"password\" autocomplete=\"current-password\" required><\/label>\n  <button type=\"submit\">Log in<\/button>\n<\/form>\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -347,7 +273,7 @@
                    "target": "https:\/\/secure:8000\/notes\/1",
                    "method": "GET",
                    "headers": {
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnY-g.OOTOUUdiHi29_AiHy5KfNelHWVw",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZDJiNDIyZDI0MTAzMWEwMDk2YTcyMWIyM2I5YTRjNWIzYjZmMjQ5ZiIsInVzZXJfaWQiOjF9.axqbgA.TjYSLLiCIwPAfHlvXsKsfTD9yRg",
                        "cache-control" : "no-cache",
                        "host" : "secure:8000",
                        "pragma" : "no-cache",
@@ -371,7 +297,7 @@
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:58 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:56 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
@@ -381,7 +307,81 @@
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Shopping list<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnY-g.oatilqyNmHaBrqlCMx-hDFKFmQA\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1 id=\"note-title\">Shopping list<\/h1>\n<pre id=\"note-body\">Milk, eggs, bread.<\/pre>\n<p><a href=\"\/notes\/1\/edit\">Edit<\/a><\/p>\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Shopping list<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImQyYjQyMmQyNDEwMzFhMDA5NmE3MjFiMjNiOWE0YzViM2I2ZjI0OWYi.axqbgA.2wTTxNB_9C5zTjV6ktcYKU_P31M\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1 id=\"note-title\">Shopping list<\/h1>\n<pre id=\"note-body\">Milk, eggs, bread.<\/pre>\n<p><a href=\"\/notes\/1\/edit\">Edit<\/a><\/p>\n\n  <\/main>\n<\/body>\n<\/html>"
+                   },
+                   "noResponseReceived": false
+               }
+            },
+            {
+               "level": "none",
+               "locations": [
+                  {
+                     "physicalLocation": {
+                        "artifactLocation": {
+                           "uri": "https:\/\/secure:8000\/notes\/new"
+                        },
+                        
+                        "region": {
+                           "startLine": 1,
+                           
+                           "properties" : { 
+                               "startLineFailure" : "Resolved invalid start line: 0 - used fallback value instead."
+                            }, 
+                           "snippet": {
+                               "text": "no-store"
+                           }
+                        }
+                     },
+                     "properties": {
+                         "attack": ""
+                     }
+                  }
+               ],
+               "message": {
+                  "text": "The cache-control header has not been set properly or is missing, allowing the browser and proxies to cache content. For static assets like css, js, or image files this might be intended, however, the resources should be reviewed to ensure that no sensitive content will be cached."
+               },
+               "ruleId": "10015",
+               "webRequest": {
+                   "protocol": "HTTP",
+                   "version": "1.1",
+                   "target": "https:\/\/secure:8000\/notes\/new",
+                   "method": "GET",
+                   "headers": {
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZDJiNDIyZDI0MTAzMWEwMDk2YTcyMWIyM2I5YTRjNWIzYjZmMjQ5ZiIsInVzZXJfaWQiOjF9.axqbgA.TjYSLLiCIwPAfHlvXsKsfTD9yRg",
+                       "cache-control" : "no-cache",
+                       "host" : "secure:8000",
+                       "pragma" : "no-cache",
+                       "referer" : "https:\/\/secure:8000\/",
+                       "user-agent" : ""
+                   },
+                   "body": {
+                       
+                   }
+               },
+               "webResponse": {
+                   "statusCode": 200,
+                   "reasonPhrase": "OK",
+                   "protocol": "HTTP",
+                   "version": "1.1",
+                   "headers": {
+                       "Cache-Control" : "no-store",
+                       "Connection" : "keep-alive",
+                       "Content-Length" : "1105",
+                       "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+                       "Content-Type" : "text\/html; charset=utf-8",
+                       "Cross-Origin-Opener-Policy" : "same-origin",
+                       "Cross-Origin-Resource-Policy" : "same-origin",
+                       "Date" : "Thu, 10 Dec 2026 12:30:56 GMT",
+                       "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
+                       "Referrer-Policy" : "same-origin",
+                       "Server" : "gunicorn",
+                       "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
+                       "Vary" : "Cookie",
+                       "X-Content-Type-Options" : "nosniff",
+                       "X-Frame-Options" : "DENY"
+                   },
+                   "body": {
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>New note<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImQyYjQyMmQyNDEwMzFhMDA5NmE3MjFiMjNiOWE0YzViM2I2ZjI0OWYi.axqbgA.2wTTxNB_9C5zTjV6ktcYKU_P31M\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>New note<\/h1>\n<form method=\"post\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"ImQyYjQyMmQyNDEwMzFhMDA5NmE3MjFiMjNiOWE0YzViM2I2ZjI0OWYi.axqbgA.2wTTxNB_9C5zTjV6ktcYKU_P31M\">\n  <label>Title <input name=\"title\" value=\"\" required><\/label>\n  <label>Body <textarea name=\"body\" rows=\"8\"><\/textarea><\/label>\n  <button type=\"submit\">Save<\/button>\n<\/form>\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -418,7 +418,7 @@
                    "target": "https:\/\/secure:8000\/search?q=ZAP",
                    "method": "GET",
                    "headers": {
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnY-g.OOTOUUdiHi29_AiHy5KfNelHWVw",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZDJiNDIyZDI0MTAzMWEwMDk2YTcyMWIyM2I5YTRjNWIzYjZmMjQ5ZiIsInVzZXJfaWQiOjF9.axqbgA.TjYSLLiCIwPAfHlvXsKsfTD9yRg",
                        "cache-control" : "no-cache",
                        "host" : "secure:8000",
                        "pragma" : "no-cache",
@@ -442,7 +442,7 @@
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:58 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:56 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
@@ -452,7 +452,7 @@
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Search notes<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnY-g.oatilqyNmHaBrqlCMx-hDFKFmQA\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Search your notes<\/h1>\n<form method=\"get\" action=\"\/search\">\n  <label>Title contains <input name=\"q\" value=\"ZAP\"><\/label>\n  <button type=\"submit\">Search<\/button>\n<\/form>\n\n<table id=\"results\">\n  <tr><th>ID<\/th><th>Title<\/th><th>Body<\/th><\/tr>\n  \n  <tr><td>7<\/td><td>ZAP<\/td><td><\/td><\/tr>\n  \n<\/table>\n\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Search notes<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImQyYjQyMmQyNDEwMzFhMDA5NmE3MjFiMjNiOWE0YzViM2I2ZjI0OWYi.axqbgA.2wTTxNB_9C5zTjV6ktcYKU_P31M\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Search your notes<\/h1>\n<form method=\"get\" action=\"\/search\">\n  <label>Title contains <input name=\"q\" value=\"ZAP\"><\/label>\n  <button type=\"submit\">Search<\/button>\n<\/form>\n\n<table id=\"results\">\n  <tr><th>ID<\/th><th>Title<\/th><th>Body<\/th><\/tr>\n  \n  <tr><td>9<\/td><td>ZAP<\/td><td><\/td><\/tr>\n  \n<\/table>\n\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -489,7 +489,7 @@
                    "target": "https:\/\/secure:8000\/",
                    "method": "GET",
                    "headers": {
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnaRA.E2mVLOR6QcD2q5x9c2ym8jr0BZk",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMjhmMmIwODMxMGRmYzRmOWY4ZTkyNzk1NTYzZTJiNWI3MTY3ZTRjYSIsInVzZXJfaWQiOjF9.axqdpA.tvQ-r4ypBsi71fbBEHdm7UdlOIo",
                        "cache-control" : "no-cache",
                        "host" : "secure:8000",
                        "pragma" : "no-cache",
@@ -507,12 +507,12 @@
                    "headers": {
                        "Cache-Control" : "no-store",
                        "Connection" : "keep-alive",
-                       "Content-Length" : "22693",
+                       "Content-Length" : "33882",
                        "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:46:28 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:40:04 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
@@ -522,7 +522,7 @@
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "[...]<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnaRA.AXGvHhgdj4J-_1ffaaZAtyt9no0\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swab7f900377b80<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swab1cbe7a7a8bf<\/a><\/li>\n  \n    <li><a href=\"\/notes\/7\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/8\">c:\/Windows\/system.ini<\/a><\/li>\n  \n    <li><a href=\"\/notes\/9\">..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/Windows\/system.ini<\/a><\/li>\n  \n    <li><a href=\"\/notes\/10\">c:\\Windows\\system.ini<\/a><\/li>\n  \n    <li><a href=\"\/notes\/11\">..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Windows\\system.ini<\/a><\/li>\n  \n    <li><a href=\"\/notes\/12\">\/etc\/passwd<\/a><\/li>\n  \n    <li><a href=\"\/notes\/13\">..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/etc\/passwd<\/a><\/li>\n  \n    <li><a href=\"\/notes\/14\">\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/15\">..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/16\">c:\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/17\">c:\\<\/a><\/li>\n  \n    <li><a href=\"\/notes\/18\">WEB-INF\/web.xml<\/a><\/li>\n  \n    <li><a href=\"\/notes\/19\">WEB-INF\\web.xml<\/a><\/li>\n  \n    <li><a href=\"\/notes\/20\">\/WEB-INF\/web.xml<\/a><\/li>\n  \n    <li><a href=\"\/notes\/21\">\\WEB-INF\\web.xml<\/a><\/li>\n  \n    <li><a href=\"\/notes\/22\">thishouldnotexistandhopefullyitwillnot<\/a><\/li>\n  \n    <li><a href=\"\/notes\/23\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/24\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/25\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/26\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/27\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/28\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/29\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/30\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/31\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/32\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/33\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/34\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/35\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/36\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/37\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/38\">http:\/\/www.google.com\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/39\">http:\/\/www.google.com:80\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/40\">http:\/\/www.google.com<\/a><\/li>\n  \n    <li><a href=\"\/notes\/41\">http:\/\/www.google.com\/search?q=ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/42\">http:\/\/www.google.com:80\/search?q=ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/43\">www.google.com\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/44\">www.google.com:80\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/45\">www.google.com<\/a><\/li>\n  \n    <li><a href=\"\/notes\/46\">www.google.com\/search?q=ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/47\">www.google.com:80\/search?q=ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/48\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/49\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/50\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/51\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/52\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/53\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/54\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/55\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/56\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/57\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/58\">() { :;}; echo \u0026#39;x-powered-by: ShellShock-Vulnerable\u0026#39;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/59\">() { :;}; \/bin\/sleep 15<\/a><\/li>\n  \n    <li><a href=\"\/notes\/60\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/61\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/62\">6648175895090119751.owasp.org<\/a><\/li>\n  \n    <li><a href=\"\/notes\/63\">https:\/\/6648175895090119751.owasp.org<\/a><\/li>\n  \n    <li><a href=\"\/notes\/64\">https:\/\/6648175895090119751%2eowasp%2eorg<\/a><\/li>\n  \n    <li><a href=\"\/notes\/65\">5;URL=\u0026#39;https:\/\/6648175895090119751.owasp.org\u0026#39;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/66\">URL=\u0026#39;http:\/\/6648175895090119751.owasp.org\u0026#39;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/67\">https:\/\/6648175895090119751.owasp.org\/?ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/68\">5;URL=\u0026#39;https:\/\/6648175895090119751.owasp.org\/?ZAP\u0026#39;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/69\">https:\/\/\\6648175895090119751.owasp.org<\/a><\/li>\n  \n    <li><a href=\"\/notes\/70\">http:\/\/\\6648175895090119751.owasp.org<\/a><\/li>\n  \n    <li><a href=\"\/notes\/71\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/72\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/73\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/74\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/75\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/76\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/77\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/78\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/79\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/80\">\u0026lt;!--#EXEC cmd=\u0026#34;ls \/\u0026#34;--\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/81\">\u0026#34;\u0026gt;\u0026lt;!--#EXEC cmd=\u0026#34;ls \/\u0026#34;--\u0026gt;\u0026lt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/82\">\u0026lt;!--#EXEC cmd=\u0026#34;dir \\\u0026#34;--\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/83\">case when cast(pg_sleep(15.0) as varchar) \u0026gt; \u0026#39;\u0026#39; then 0 else 1 end<\/a><\/li>\n  \n    <li><a href=\"\/notes\/84\">case when cast(pg_sleep(15.0) as varchar) \u0026gt; \u0026#39;\u0026#39; then 0 else 1 end -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/85\">\u0026#39;case when cast(pg_sleep(15.0) as varchar) \u0026gt; \u0026#39;\u0026#39; then 0 else 1 end -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/86\">\u0026#34;case when cast(pg_sleep(15.0) as varchar) \u0026gt; \u0026#39;\u0026#39; then 0 else 1 end -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/87\">ZAP \/ case when cast(pg_sleep(15.0) as varchar) \u0026gt; \u0026#39;\u0026#39; then 0 else 1 end <\/a><\/li>\n  \n    <li><a href=\"\/notes\/88\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/89\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/90\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/91\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/92\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/93\">ZAP WAITFOR DELAY \u0026#39;0:0:15\u0026#39; -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/94\">ZAP\u0026#39; WAITFOR DELAY \u0026#39;0:0:15\u0026#39; -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/95\">ZAP\u0026#34; WAITFOR DELAY \u0026#39;0:0:15\u0026#39; -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/96\">ZAP) WAITFOR DELAY \u0026#39;0:0:15\u0026#39; -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/97\">ZAP) \u0026#39; WAITFOR DELAY \u0026#39;0:0:15\u0026#39; -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/98\">ZAP) \u0026#34; WAITFOR DELAY \u0026#39;0:0:15\u0026#39; -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/99\">ZAP)) WAITFOR DELAY \u0026#39;0:0:15\u0026#39; -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/100\">ZAP)) \u0026#39; WAITFOR DELAY \u0026#39;0:0:15\u0026#39; -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/101\">ZAP)) \u0026#34; WAITFOR DELAY \u0026#39;0:0:15\u0026#39; -- <\/a><\/li>\n  \n    <li><a href=\"\/notes\/102\">ZAP) WAITFOR DELAY \u0026#39;0:0:15\u0026#39; (<\/a><\/li>\n  \n    <li><a href=\"\/notes\/103\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/104\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/105\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/106\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/107\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/108\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/109\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/110\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/111\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/112\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/113\">\u0026#34;;print(chr(122).chr(97).chr(112).chr(95).chr(116).chr(111).chr(107).chr(101).chr(110));$var=\u0026#34;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/114\">\u0026#39;;print(chr(122).chr(97).chr(112).chr(95).chr(116).chr(111).chr(107).chr(101).chr(110));$var=\u0026#39;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/115\">${@print(chr(122).chr(97).chr(112).chr(95).chr(116).chr(111).chr(107).chr(101).chr(110))}<\/a><\/li>\n  \n    <li><a href=\"\/notes\/116\">${@print(chr(122).chr(97).chr(112).chr(95).chr(116).chr(111).chr(107).chr(101).chr(110))}\\<\/a><\/li>\n  \n    <li><a href=\"\/n[...]"
+                       "text": "[...]<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjI4ZjJiMDgzMTBkZmM0ZjlmOGU5Mjc5NTU2M2UyYjViNzE2N2U0Y2Ei.axqdpA.ty_CGFN7V9M3vB-V3R98ozE8X3A\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swabfb3a0bb6a53<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swad674b8559f3f<\/a><\/li>\n  \n    <li><a href=\"\/notes\/7\">private swa51d578234213<\/a><\/li>\n  \n    <li><a href=\"\/notes\/8\">private swa28dc4bc79b40<\/a><\/li>\n  \n    <li><a href=\"\/notes\/9\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/10\">c:\/Windows\/system.ini<\/a><\/li>\n  \n    <li><a href=\"\/notes\/11\">..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/Windows\/system.ini<\/a><\/li>\n  \n    <li><a href=\"\/notes\/12\">c:\\Windows\\system.ini<\/a><\/li>\n  \n    <li><a href=\"\/notes\/13\">..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\..\\Windows\\system.ini<\/a><\/li>\n  \n    <li><a href=\"\/notes\/14\">\/etc\/passwd<\/a><\/li>\n  \n    <li><a href=\"\/notes\/15\">..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/etc\/passwd<\/a><\/li>\n  \n    <li><a href=\"\/notes\/16\">\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/17\">..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/..\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/18\">c:\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/19\">c:\\<\/a><\/li>\n  \n    <li><a href=\"\/notes\/20\">WEB-INF\/web.xml<\/a><\/li>\n  \n    <li><a href=\"\/notes\/21\">WEB-INF\\web.xml<\/a><\/li>\n  \n    <li><a href=\"\/notes\/22\">\/WEB-INF\/web.xml<\/a><\/li>\n  \n    <li><a href=\"\/notes\/23\">\\WEB-INF\\web.xml<\/a><\/li>\n  \n    <li><a href=\"\/notes\/24\">thishouldnotexistandhopefullyitwillnot<\/a><\/li>\n  \n    <li><a href=\"\/notes\/25\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/26\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/27\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/28\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/29\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/30\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/31\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/32\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/33\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/34\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/35\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/36\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/37\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/38\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/39\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/40\">http:\/\/www.google.com\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/41\">http:\/\/www.google.com:80\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/42\">http:\/\/www.google.com<\/a><\/li>\n  \n    <li><a href=\"\/notes\/43\">http:\/\/www.google.com\/search?q=ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/44\">http:\/\/www.google.com:80\/search?q=ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/45\">www.google.com\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/46\">www.google.com:80\/<\/a><\/li>\n  \n    <li><a href=\"\/notes\/47\">www.google.com<\/a><\/li>\n  \n    <li><a href=\"\/notes\/48\">www.google.com\/search?q=ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/49\">www.google.com:80\/search?q=ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/50\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/51\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/52\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/53\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/54\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/55\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/56\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/57\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/58\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/59\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/60\">() { :;}; echo \u0026#39;x-powered-by: ShellShock-Vulnerable\u0026#39;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/61\">() { :;}; \/bin\/sleep 15<\/a><\/li>\n  \n    <li><a href=\"\/notes\/62\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/63\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/64\">1868773414792088657.owasp.org<\/a><\/li>\n  \n    <li><a href=\"\/notes\/65\">https:\/\/1868773414792088657.owasp.org<\/a><\/li>\n  \n    <li><a href=\"\/notes\/66\">https:\/\/1868773414792088657%2eowasp%2eorg<\/a><\/li>\n  \n    <li><a href=\"\/notes\/67\">5;URL=\u0026#39;https:\/\/1868773414792088657.owasp.org\u0026#39;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/68\">URL=\u0026#39;http:\/\/1868773414792088657.owasp.org\u0026#39;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/69\">https:\/\/1868773414792088657.owasp.org\/?ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/70\">5;URL=\u0026#39;https:\/\/1868773414792088657.owasp.org\/?ZAP\u0026#39;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/71\">https:\/\/\\1868773414792088657.owasp.org<\/a><\/li>\n  \n    <li><a href=\"\/notes\/72\">http:\/\/\\1868773414792088657.owasp.org<\/a><\/li>\n  \n    <li><a href=\"\/notes\/73\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/74\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/75\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/76\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/77\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/78\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/79\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/80\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/81\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/82\">\u0026lt;!--#EXEC cmd=\u0026#34;ls \/\u0026#34;--\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/83\">\u0026#34;\u0026gt;\u0026lt;!--#EXEC cmd=\u0026#34;ls \/\u0026#34;--\u0026gt;\u0026lt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/84\">\u0026lt;!--#EXEC cmd=\u0026#34;dir \\\u0026#34;--\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/85\">\u0026#34;\u0026gt;\u0026lt;!--#EXEC cmd=\u0026#34;dir \\\u0026#34;--\u0026gt;\u0026lt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/86\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/87\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/88\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/89\">ZAP<\/a><\/li>\n  \n    <li><a href=\"\/notes\/90\">0W45pz4p<\/a><\/li>\n  \n    <li><a href=\"\/notes\/91\">\u0026lt;\/a\u0026gt;\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/92\">\u0026lt;\/a\u0026gt;\u0000\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/93\">\u0026lt;\/a\u0026gt;\u0026lt;img src=x onerror=prompt()\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/94\">\u0026lt;img src=x onerror=prompt()\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/95\">\uFF1Cimg src=x onerror=prompt()\uFF1E<\/a><\/li>\n  \n    <li><a href=\"\/notes\/96\">\u0026lt;\/a\u0026gt;\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/97\">\u0026lt;\/a\u0026gt;\u0000\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/98\">\u0026lt;\/a\u0026gt;\u0026lt;img src=x onerror=prompt()\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/99\">\u0026lt;img src=x onerror=prompt()\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/100\">\uFF1Cimg src=x onerror=prompt()\uFF1E<\/a><\/li>\n  \n    <li><a href=\"\/notes\/101\">\u0026lt;\/a\u0026gt;\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/102\">\u0026lt;\/a\u0026gt;\u0000\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/103\">\u0026lt;\/a\u0026gt;\u0026lt;img src=x onerror=prompt()\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/104\">\u0026lt;img src=x onerror=prompt()\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/105\">\uFF1Cimg src=x onerror=prompt()\uFF1E<\/a><\/li>\n  \n    <li><a href=\"\/notes\/106\">\u0026lt;\/a\u0026gt;\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/107\">\u0026lt;\/a\u0026gt;\u0000\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/108\">\u0026lt;\/a\u0026gt;\u0026lt;img src=x onerror=prompt()\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/109\">\u0026lt;img src=x onerror=prompt()\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/110\">\uFF1Cimg src=x onerror=prompt()\uFF1E<\/a><\/li>\n  \n    <li><a href=\"\/notes\/111\">\u0026lt;\/a\u0026gt;\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/112\">\u0026lt;\/a\u0026gt;\u0000\u0026lt;scrIpt\u0026gt;alert(1);\u0026lt;\/scRipt\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/113\">\u0026lt;\/a\u0026gt;\u0026lt;img src=x onerror=prompt()\u0026gt;\u0026lt;a\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/114\">\u0026lt;img src=x onerror=prompt()\u0026gt;<\/a><\/li>\n  \n    <li><a href=\"\/notes\/115\">\uFF1Cimg src=x onerror=prompt()\uFF1E<\/a><\/li>\n  \n    <li><a href=\"\/notes\/116\">\u0026lt;\/a\u0026gt;\u0026lt;scrIp[...]"
                    },
                    "noResponseReceived": false
                }
@@ -559,7 +559,7 @@
                    "target": "https:\/\/secure:8000\/comments",
                    "method": "GET",
                    "headers": {
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnaRA.E2mVLOR6QcD2q5x9c2ym8jr0BZk",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMjhmMmIwODMxMGRmYzRmOWY4ZTkyNzk1NTYzZTJiNWI3MTY3ZTRjYSIsInVzZXJfaWQiOjF9.axqdpA.tvQ-r4ypBsi71fbBEHdm7UdlOIo",
                        "cache-control" : "no-cache",
                        "host" : "secure:8000",
                        "pragma" : "no-cache",
@@ -578,12 +578,12 @@
                    "headers": {
                        "Cache-Control" : "no-store",
                        "Connection" : "keep-alive",
-                       "Content-Length" : "21379",
+                       "Content-Length" : "28350",
                        "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:46:28 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:40:04 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
@@ -593,7 +593,7 @@
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "[...]<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Public comments<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnaRA.AXGvHhgdj4J-_1ffaaZAtyt9no0\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Public comments<\/h1>\n\n<form method=\"post\" action=\"\/comments\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnaRA.AXGvHhgdj4J-_1ffaaZAtyt9no0\">\n  <label>Comment <textarea name=\"body\" rows=\"3\" required><\/textarea><\/label>\n  <button type=\"submit\">Post<\/button>\n<\/form>\n\n<ul id=\"comments\">\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:value-of select=\u0026#34;php:function(\u0026#39;exec\u0026#39;,\u0026#39;erroneous_command 2\u0026gt;\u0026amp;amp;1\u0026#39;)\u0026#34;\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:variable name=\u0026#34;rtobject\u0026#34; select=\u0026#34;runtime:getRuntime()\u0026#34;\/\u0026gt;\n\u0026lt;xsl:variable name=\u0026#34;process\u0026#34; select=\u0026#34;runtime:exec($rtobject,\u0026#39;erroneous_command\u0026#39;)\u0026#34;\/\u0026gt;\n\u0026lt;xsl:variable name=\u0026#34;waiting\u0026#34; select=\u0026#34;process:waitFor($process)\u0026#34;\/\u0026gt;\n\u0026lt;xsl:value-of select=\u0026#34;$process\u0026#34;\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:value-of select=\u0026#34;document(\u0026#39;http:\/\/secure:22\u0026#39;)\u0026#34;\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:value-of select=\u0026#34;system-property(\u0026#39;xsl:vendor\u0026#39;)\u0026#34;\/\u0026gt;\u0026lt;!--<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;\/\u0026gt;\u0026lt;xsl:value-of select=\u0026#34;system-property(\u0026#39;xsl:vendor\u0026#39;)\u0026#34;\/\u0026gt;\u0026lt;!--<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">system-property(\u0026#39;xsl:vendor\u0026#39;)\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:value-of select=\u0026#34;system-property(\u0026#39;xsl:vendor\u0026#39;)\u0026#34;\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">|<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0000<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">+<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">@<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any?\r\nSet-cookie: Tamper=349f778f-b9f4-40d9-ae59-c03297502d8e<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any\r\nSet-cookie: Tamper=349f778f-b9f4-40d9-ae59-c03297502d8e<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any?\nSet-cookie: Tamper=349f778f-b9f4-40d9-ae59-c03297502d8e<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any\nSet-cookie: Tamper=349f778f-b9f4-40d9-ae59-c03297502d8e<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any?\r\nSet-cookie: Tamper=349f778f-b9f4-40d9-ae59-c03297502d8e<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any\r\nSet-cookie: Tamper=349f778f-b9f4-40d9-ae59-c03297502d8e<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">Set-cookie: Tamper=349f778f-b9f4-40d9-ae59-c03297502d8e<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">ZAP %1!s%2!s%3!s%4!s%5!s%6!s%7!s%8!s%9!s%10!s%11!s%12!s%13!s%14!s%15!s%16!s%17!s%18!s%19!s%20!s%21!n%22!n%23!n%24!n%25!n%26!n%27!n%28!n%29!n%30!n%31!n%32!n%33!n%34!n%35!n%36!n%37!n%38!n%39!n%40!n<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">ZAP%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">ZAP<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">DCfuxjOPspDrgjuOyNyQEvHwlaVejaDLBBGWDtKyPfeIMhEbKvrwMxOkMHpKSeyRQIFskBWCDLGJFQBRTgWinQhWPZhplgSQyiRMaeGWAgnnylnEyafXrOdBwxUtshFPixZXYMXWQxrmchGYyoaNKtBmerCySDhpagBNuWalKsZDNEwNtggFaJkiEgvuWcgHolILrhqyYeIKJbsKlqlIIhjxrmiShmQBUpTlpQoFOxocXlwSYivgwFWTyqTFBbbXvnFgPkMOmBWicVkvIYkqphykjqfgnsKvAPnOfLTQHPdFAKkJZeYkDGGnNveLICPLqFTaoMOtxllMYUrQLbxFPCspifxYKmqQhlEAPcQBWunuIAsMCBlDWdvaftJvKnGHBsYBHeLpTZjdbeKNyyhOxcaDPJFPmEVrPbtSigWghubjOFwMTZeVqiNXVKSmhQXjiwsbpIDTepytTKxrArkiijjnSuBpwwJsfExPbaCOCkuwaeYyZmRuFrEBFAeAWTQMaGJiicDJKJtquHlsOhuRrIWdVHDvAXMvrLmAgwgFRosEgJKTlUZjHSvNgOcxXAkCOqeCvgTSsKVaiptgBOMaVHcvuggDOBIudPBAEKwIpmZtrWYwSPZYdOCSuIZbYyxMuYKrkxwTtQoeSXFQbAgINaZNIPgFEIAeHBDaBpFYMkZOBCRsDPZFAvNflCYsCJwIFpOFPweIKWnoKoyXwsjQLwcciOTvsfbGgKmMGgKMSHuysCbZFDuravDcXAkQJdRfFkZQWtrSUbwYKpqcDOprByWsaURXOIsLtnkTETIvkaXhFgIFAHoTBUqKFkAlRKLxqdLhiLDoXlLVsbgPEIERiBZNwafUhGUCWelnwSxxbHNDQGIAZJmbkXAhdIngShClEMItriaRriRJAPVKuEDSTnbymKJVfbYohpdWZhPDTiBBQnlIfqRukuXssHOaKrhPRpVxTWNFHGhqiRNKwFdDpNMBcVlaMsTCGduqCiLapXaKEwFavxjREpCsCdEmqJaWXBEgkgEHSObTRyfBOPEbIwtXmMbCPoAGqdDlagqEsqYyFKFvGAbejBEbGJKPyOliYqFIjXmLJyfrQRhwbtHCrNKLPwfDEwWZxbbMEQMFcVKFYEDZIkeAyIanPEqoKAKcakXtxjkjoOivmQwLAJUXRIOprwlpjboIoDgyFICqHPIjxBnjiSqdONNqyVZSaAjhSNWKaoUgiLaWosCBNUpUBYyTuUSAKBHcBLeLqiOGSoVdMLnSeJHBcTKiHckmNVPRSEKnNJOZhNWvbNxWUXinHbiSXbhVLaSFLsEJrjgsmcNroRqIHZMnOXRPSBevuYQPSaVpxKunVaADAomNGkTcfSGqiMYoQLWJnXAKNUhsVNceofpgamqCmyrWlRoSIHVUFhARJOkcPSccndcIYLUMvDllsPjXEVQXvLEhlpuBuHJHtxNxyORwfgDijCoxKmbbOXFsUmbaSWpAsvZvvpQerVQlbkkITSeZMxnxsdPowohTGfQWLgqpuwjpTRvjcirEqZpWjYAvKYpdPcLkKBflNQVHHQhJWjltDeOEMqSIcugiYxSwDQSqSRxLbZgCajqrEQwrhvlIrftjAsCGFlwdEFlsRXUOfDXSyKxouiyUJVJBAqGiVGanppVCMDbxoFIZKmJeAISjkZQRTxrIrfUhyJZdmsQPtQNwGmPZAWVhyixaJofJudrilKPZDpDrEpiTbNeKnYGdOwoWocnTbUvgtuADeWxbuOWlTcYbarbTUUVCPLBbYDKxALnFtlTioWKYFtyVmhaGyqBMNAWaAfxyGsHkadlvhPVMcMPNylhfSDxUcWcpoGbbCGqBjkSLXBViYiXvLDempDBsMMQSSOiWESWkHrjpjPvZdESNULhGNAmPTBCWmkfDGVoeXrPeHbZYjrARrrlweqUQQKUSeFGFfeZDXxAmGkjesZdxMZHtRKBJQxsstMEcUdcbuQcNYqtgyxewMZnrHjkFjKwNNpwSuCCsbTSvydUKoRedIcyfjCldMfFJQAuSCdXrKhoPJJahwSRuNDPFYRquPhjVIHVVYQSuwkxXGgnZSSHbyQMOuGCZjgvIFMJC<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">;start-sleep -s 15.0 #<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;;start-sleep -s 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;;start-sleep -s 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">;start-sleep -s 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;|timeout \/T 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;\u0026amp;timeout \/T 15.0\u0026amp;\u0026#39;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;|timeout \/T 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;\u0026amp;timeout \/T 15.0\u0026amp;\u0026#34;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">|timeout \/T 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026amp;timeout \/T 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;;sleep 15.0;\u0026#39;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;\u0026amp;sleep 15.0\u0026amp;\u0026#39;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;;sleep 15.0;\u0026#34;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;\u0026amp;sleep 15.0\u0026amp;\u0026#34;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">;sleep 15.0;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026amp;sleep 15.0\u0026amp;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">{system(\u0026#34;sleep 15\u0026#34;)}<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">#{%x(sleep 15)}<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <spa[...]"
+                       "text": "[...]<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Public comments<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjI4ZjJiMDgzMTBkZmM0ZjlmOGU5Mjc5NTU2M2UyYjViNzE2N2U0Y2Ei.axqdpA.ty_CGFN7V9M3vB-V3R98ozE8X3A\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Public comments<\/h1>\n\n<form method=\"post\" action=\"\/comments\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"IjI4ZjJiMDgzMTBkZmM0ZjlmOGU5Mjc5NTU2M2UyYjViNzE2N2U0Y2Ei.axqdpA.ty_CGFN7V9M3vB-V3R98ozE8X3A\">\n  <label>Comment <textarea name=\"body\" rows=\"3\" required><\/textarea><\/label>\n  <button type=\"submit\">Post<\/button>\n<\/form>\n\n<ul id=\"comments\">\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:value-of select=\u0026#34;php:function(\u0026#39;exec\u0026#39;,\u0026#39;erroneous_command 2\u0026gt;\u0026amp;amp;1\u0026#39;)\u0026#34;\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:variable name=\u0026#34;rtobject\u0026#34; select=\u0026#34;runtime:getRuntime()\u0026#34;\/\u0026gt;\n\u0026lt;xsl:variable name=\u0026#34;process\u0026#34; select=\u0026#34;runtime:exec($rtobject,\u0026#39;erroneous_command\u0026#39;)\u0026#34;\/\u0026gt;\n\u0026lt;xsl:variable name=\u0026#34;waiting\u0026#34; select=\u0026#34;process:waitFor($process)\u0026#34;\/\u0026gt;\n\u0026lt;xsl:value-of select=\u0026#34;$process\u0026#34;\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:value-of select=\u0026#34;document(\u0026#39;http:\/\/secure:22\u0026#39;)\u0026#34;\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:value-of select=\u0026#34;system-property(\u0026#39;xsl:vendor\u0026#39;)\u0026#34;\/\u0026gt;\u0026lt;!--<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;\/\u0026gt;\u0026lt;xsl:value-of select=\u0026#34;system-property(\u0026#39;xsl:vendor\u0026#39;)\u0026#34;\/\u0026gt;\u0026lt;!--<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">system-property(\u0026#39;xsl:vendor\u0026#39;)\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;xsl:value-of select=\u0026#34;system-property(\u0026#39;xsl:vendor\u0026#39;)\u0026#34;\/\u0026gt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026lt;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">|<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0000<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">+<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">@<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any?\r\nSet-cookie: Tamper=1d94a7c8-6319-40f1-b0a7-d215a3488125<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any\r\nSet-cookie: Tamper=1d94a7c8-6319-40f1-b0a7-d215a3488125<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any?\nSet-cookie: Tamper=1d94a7c8-6319-40f1-b0a7-d215a3488125<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any\nSet-cookie: Tamper=1d94a7c8-6319-40f1-b0a7-d215a3488125<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any?\r\nSet-cookie: Tamper=1d94a7c8-6319-40f1-b0a7-d215a3488125<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">any\r\nSet-cookie: Tamper=1d94a7c8-6319-40f1-b0a7-d215a3488125<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">Set-cookie: Tamper=1d94a7c8-6319-40f1-b0a7-d215a3488125<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">ZAP %1!s%2!s%3!s%4!s%5!s%6!s%7!s%8!s%9!s%10!s%11!s%12!s%13!s%14!s%15!s%16!s%17!s%18!s%19!s%20!s%21!n%22!n%23!n%24!n%25!n%26!n%27!n%28!n%29!n%30!n%31!n%32!n%33!n%34!n%35!n%36!n%37!n%38!n%39!n%40!n<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">ZAP%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">ZAP<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">xSGQfgqgjmoAZFABMbqBnGYEMEkCQOMfToWdhNgkUhGGrrQLBChmGfAWdVKmBUjZHKbdAssWZIsJJkSNeZkLLNogJhHfKMUBZdqbruiUrsJMUMGhqdNaRWDQPHDopsoeqSXGqjupiSVgBGHwriUNEpEuYmCgexDoWvQQddTGdtNrBPhSrnPIfYaaxEJPygwGhMEdqeOHSJghFylEwCymQNeRihyfGvmREHUZabbDxLXAuGauZdDgKFLZohlHFIBfpJYpNZOoTnrGAMpdyErdvONFbkUNiIHTdxbZQtqFdyQncAwcqKwNSUcbuQWPPqUEVOxZfHrYJpbhqlqcJOWJGLufFPIOhJhdPvpwJeCBjfgwRIimlfniEtGLpxJeinOBlnOfDjhxMvTRLnlOrgLNNDhxbkOWCTxZuZLmdbupKKXRkTOSjYuZmQUSPykxVKPrFTMZoCwFrexvZyjKwEkJFwSfBHRkjCtRskbxVACxpilYyHjLkxxpuVFRXyaRyrMRBBMduIklkqgEbJdsqEbjcOjvqZrWjphjyIxxrBJntpTPyXIyRsGESfjuTKJeKvgSMeIlpXsITntiPqVsDEJTyavOtUMNwBICuvaEXrGxEXKIrjwIKMPwQhWRktKHkkFpjNBDUfpmwaKVMUOkbZHMIANiAGSVNYYvOiXfAfvENnCvGwxXUIgxmTELXXFeYZVASEwvfZZADPPLiGsZfXYIIHuuygtvONIrdXqYqDRlMFuDnDmPWQlQGFfvVDglPCsCcNIFZamKkoRMKZHLlOxReNkXBQnaayLuBMYSQQDvameicqXuoejmZsQntHijNXHurxKlBuqeqDyBGajykHRuMcLEvGqRHMbiOnMfgBLLdgsZxueOdDWGfmCsQPYWGlYfoemPKXEVBHjUafwZfkkSuOwcVNlyviKlmuCNlqMyFHYLjVZqAHPdvbcQuPNSUlneFfyswpLCEjBKGGOhGdgUSOXjwEZLJnuKOToMxauhsirybHwPCYTMTysKxpveWOqAqXKKOAWmVaVDtJWRmQsWwDyfhlWCRXpFjWdeJSYUFQYFfDWuFujaJcSTbXpbYpTLfQAvEhymrjfsgxaDJsAQagVyWyIocBxEbsotrvvYNahCjfxuvJtYwDyIgTXWrcByxhsbAfsBUUJNUeeydPqYYZmapJqgpRmUemqIqeCPidqXpWkvUgIwqnvomELJwtsLhhjsuBeOmpRsApvhLBHcFNKCsHgkajXVUADOjSiKqRnSinTMskSrFBymaCSPVXZlCYplyuvohogbJyPBVYOyHUPqsQGYYCitDNxJthfWEhsmXuCwVPgdqAkrxvhtboaQOfJOODciwnvQXZVpKjaTidQPcMVmFILcoHRDXQdXahXkaOOmOPRbitRelOImZkDWIohKeeGPiNlNQKoqUIePqoBmGRoGEQxNCuDLEsXUeTkxpaTcCyWccxYMiduuoQNgmtvochKUNEYijFdbWPybljZUivaXgymhOxvPDfXJyPMVeeowlWVBwoAVpFMLGMrUvonsrvfWEdcaMYSSrFcfflSGecjMMUlCJTUlFrVOhWPvnOZTEEEVNoKABcritpQLDeqRjaqnyrYJBjUlgZfcSIeUpoaRjpQHJNGbFdGrOyoMtQngDlFthkjvXiGPJUtkCYhxcXXjdOvZatFMLtildJWJaPWvUfEgjdSPqHhpZkHiGeNXKFMgMcDLJglEefBDYnftJFgHuaCKQQvCjBtIkIMjZwOQJGWhwEHgLgRIFoXgGlldiFgdoCqeVFGrTjCEENIfOpVAtHBLIcCJTGGIUOJldAMZRwlkGwRwWZgSIZuGJBXRniJOJRFaDHyiEiYibTINLQIOJKypmyhaiPGHiKTKtMKZdNtFVKtBrePVskkwmCjaAMVewwFDtqPWmqyxoGOdHJobaMsqOVZgSmLKXpWBGwYSvRGgDIPEFwnuZciykZftiYWOOuPBPidEBekXymhRNrhdLKCPaghKnBhVvijdxQtJndbEltwlQSodjuhsgbHaosrKwZGKNUWNhxFuZiXxZaNtVrRaDdtNpXnmNeUcMrMNScroCPPNrsAAtfvExxyhiNBb<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">;start-sleep -s 15.0 #<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;;start-sleep -s 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;;start-sleep -s 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">;start-sleep -s 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;|timeout \/T 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;\u0026amp;timeout \/T 15.0\u0026amp;\u0026#39;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;|timeout \/T 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;\u0026amp;timeout \/T 15.0\u0026amp;\u0026#34;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">|timeout \/T 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026amp;timeout \/T 15.0<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;;sleep 15.0;\u0026#39;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#39;\u0026amp;sleep 15.0\u0026amp;\u0026#39;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;;sleep 15.0;\u0026#34;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026#34;\u0026amp;sleep 15.0\u0026amp;\u0026#34;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">;sleep 15.0;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">\u0026amp;sleep 15.0\u0026amp;<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">{system(\u0026#34;sleep 15\u0026#34;)}<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <span class=\"comment-body\">#{%x(sleep 15)}<\/span><\/li>\n\n  \n  <li><strong>alice<\/strong>: <spa[...]"
                    },
                    "noResponseReceived": false
                }
@@ -630,7 +630,7 @@
                    "target": "https:\/\/secure:8000\/import",
                    "method": "GET",
                    "headers": {
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnaRA.E2mVLOR6QcD2q5x9c2ym8jr0BZk",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMjhmMmIwODMxMGRmYzRmOWY4ZTkyNzk1NTYzZTJiNWI3MTY3ZTRjYSIsInVzZXJfaWQiOjF9.axqdpA.tvQ-r4ypBsi71fbBEHdm7UdlOIo",
                        "cache-control" : "no-cache",
                        "host" : "secure:8000",
                        "pragma" : "no-cache",
@@ -649,12 +649,12 @@
                    "headers": {
                        "Cache-Control" : "no-store",
                        "Connection" : "keep-alive",
-                       "Content-Length" : "1534",
+                       "Content-Length" : "1796",
                        "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:46:28 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:40:04 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
@@ -664,7 +664,7 @@
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Import CSV<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnaRA.AXGvHhgdj4J-_1ffaaZAtyt9no0\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Import CSV data from a URL<\/h1>\n<p>The CSV must have <code>name<\/code> and <code>value<\/code> columns.<\/p>\n<form method=\"post\" action=\"\/import\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnaRA.AXGvHhgdj4J-_1ffaaZAtyt9no0\">\n  <label>URL <input name=\"url\" type=\"url\" value=\"\" required><\/label>\n  <button type=\"submit\">Import<\/button>\n<\/form>\n<h2>Imported rows<\/h2>\n<table id=\"imported\">\n  <tr><th>Source<\/th><th>Name<\/th><th>Value<\/th><\/tr>\n  \n  <tr><td>http:\/\/datasource:8080\/sample.csv<\/td><td>pressure<\/td><td>1013<\/td><\/tr>\n  \n  <tr><td>http:\/\/datasource:8080\/sample.csv<\/td><td>humidity<\/td><td>40<\/td><\/tr>\n  \n  <tr><td>http:\/\/datasource:8080\/sample.csv<\/td><td>temperature<\/td><td>21.5<\/td><\/tr>\n  \n<\/table>\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Import CSV<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjI4ZjJiMDgzMTBkZmM0ZjlmOGU5Mjc5NTU2M2UyYjViNzE2N2U0Y2Ei.axqdpA.ty_CGFN7V9M3vB-V3R98ozE8X3A\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Import CSV data from a URL<\/h1>\n<p>The CSV must have <code>name<\/code> and <code>value<\/code> columns.<\/p>\n<form method=\"post\" action=\"\/import\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"IjI4ZjJiMDgzMTBkZmM0ZjlmOGU5Mjc5NTU2M2UyYjViNzE2N2U0Y2Ei.axqdpA.ty_CGFN7V9M3vB-V3R98ozE8X3A\">\n  <label>URL <input name=\"url\" type=\"url\" value=\"\" required><\/label>\n  <button type=\"submit\">Import<\/button>\n<\/form>\n<h2>Imported rows<\/h2>\n<table id=\"imported\">\n  <tr><th>Source<\/th><th>Name<\/th><th>Value<\/th><\/tr>\n  \n  <tr><td>http:\/\/datasource:8080\/sample.csv<\/td><td>pressure<\/td><td>1013<\/td><\/tr>\n  \n  <tr><td>http:\/\/datasource:8080\/sample.csv<\/td><td>humidity<\/td><td>40<\/td><\/tr>\n  \n  <tr><td>http:\/\/datasource:8080\/sample.csv<\/td><td>temperature<\/td><td>21.5<\/td><\/tr>\n  \n  <tr><td>http:\/\/datasource:8080\/sample.csv<\/td><td>pressure<\/td><td>1013<\/td><\/tr>\n  \n  <tr><td>http:\/\/datasource:8080\/sample.csv<\/td><td>humidity<\/td><td>40<\/td><\/tr>\n  \n  <tr><td>http:\/\/datasource:8080\/sample.csv<\/td><td>temperature<\/td><td>21.5<\/td><\/tr>\n  \n<\/table>\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -709,7 +709,7 @@
                        "Connection" : "keep-alive",
                        "Content-Length" : "143",
                        "Content-Type" : "application\/x-www-form-urlencoded",
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiNTY2OThmZjBjNjBjOTllZmU4MzlkN2Q2YmRmODMyM2U0YmNkYzliYyJ9.axnY7g._KaVrXmwC69HlmvDBYu8rvtu8aM",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZjVhNjNkYzllMWI1MDYyYzNiZWQ3NzkwNjZiOWNhMmMxYmI4MDcxNCJ9.axqbdA.ruJY0Qn3gmiNclJ_4pNcrdmQy0c",
                        "Host" : "secure:8000",
                        "Origin" : "https:\/\/secure:8000",
                        "Priority" : "u=0, i",
@@ -722,7 +722,7 @@
                        "User-Agent" : "Mozilla\/5.0 (X11; Linux x86_64; rv:153.0) Gecko\/20100101 Firefox\/153.0"
                    },
                    "body": {
-                       "binary": "Y3NyZl90b2tlbj1JalUyTmprNFptWXdZell3WXprNVpXWmxPRE01WkRka05tSmtaamd6TWpObE5HSmpaR001WW1NaS5heG5ZN2cuTlZtc0NPSFhqTXN6ejBIdFZUUEVwQzhsNEFnJnVzZXJuYW1lPWFsaWNlJnBhc3N3b3JkPWFsaWNlLXBhc3N3b3JkLTE="
+                       "binary": "Y3NyZl90b2tlbj1JbVkxWVRZelpHTTVaVEZpTlRBMk1tTXpZbVZrTnpjNU1EWTJZamxqWVRKak1XSmlPREEzTVRRaS5heHFiZEEuWWFLSVZsQ21OQkNyY0tnY2lqc1pteVVaSE5ZJnVzZXJuYW1lPWFsaWNlJnBhc3N3b3JkPWFsaWNlLXBhc3N3b3JkLTE="
                    }
                },
                "webResponse": {
@@ -738,12 +738,12 @@
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:52 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:50 GMT",
                        "Location" : "\/",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axnY9A.6Dhdi7uVJkeO1cqh2arq4XR151w; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axqbeg.rZxUfUoof1rUqDRlCBMTQbOr_Y4; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
@@ -790,7 +790,7 @@
                    "target": "https:\/\/secure:8000",
                    "method": "GET",
                    "headers": {
-                       "Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axnY9A.6Dhdi7uVJkeO1cqh2arq4XR151w",
+                       "Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axqbeg.rZxUfUoof1rUqDRlCBMTQbOr_Y4",
                        "cache-control" : "no-cache",
                        "host" : "secure:8000",
                        "pragma" : "no-cache",
@@ -808,23 +808,23 @@
                    "headers": {
                        "Cache-Control" : "no-store",
                        "Connection" : "keep-alive",
-                       "Content-Length" : "1085",
+                       "Content-Length" : "1211",
                        "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:58 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:56 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnY-g.OOTOUUdiHi29_AiHy5KfNelHWVw; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZDJiNDIyZDI0MTAzMWEwMDk2YTcyMWIyM2I5YTRjNWIzYjZmMjQ5ZiIsInVzZXJfaWQiOjF9.axqbgA.TjYSLLiCIwPAfHlvXsKsfTD9yRg; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnY-g.oatilqyNmHaBrqlCMx-hDFKFmQA\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swab7f900377b80<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swab1cbe7a7a8bf<\/a><\/li>\n  \n  <\/ul>\n\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImQyYjQyMmQyNDEwMzFhMDA5NmE3MjFiMjNiOWE0YzViM2I2ZjI0OWYi.axqbgA.2wTTxNB_9C5zTjV6ktcYKU_P31M\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swabfb3a0bb6a53<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swad674b8559f3f<\/a><\/li>\n  \n    <li><a href=\"\/notes\/7\">private swa51d578234213<\/a><\/li>\n  \n    <li><a href=\"\/notes\/8\">private swa28dc4bc79b40<\/a><\/li>\n  \n  <\/ul>\n\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -867,7 +867,7 @@
                        "Accept" : "text\/html,application\/xhtml+xml,application\/xml;q=0.9,*\/*;q=0.8",
                        "Accept-Language" : "en-US,en;q=0.9",
                        "Connection" : "keep-alive",
-                       "Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axnY9A.6Dhdi7uVJkeO1cqh2arq4XR151w",
+                       "Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axqbeg.rZxUfUoof1rUqDRlCBMTQbOr_Y4",
                        "Host" : "secure:8000",
                        "Priority" : "u=0, i",
                        "Referer" : "https:\/\/secure:8000\/login",
@@ -890,23 +890,23 @@
                    "headers": {
                        "Cache-Control" : "no-store",
                        "Connection" : "keep-alive",
-                       "Content-Length" : "1085",
+                       "Content-Length" : "1211",
                        "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:52 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:50 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiNTFmMjNkYzg3MjA1YmJhZDViMzFmMWFjYTBmZjA1Mjg0MzA2ZWQxNSIsInVzZXJfaWQiOjF9.axnY9A.5vgFXFv-G5itWIZxHDvLVSEe5W4; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiYTE3ZjE2YjEwMjdjYTBmMTczYWFiYzgxOTBiYWQyN2MyNDY1Y2JmYSIsInVzZXJfaWQiOjF9.axqbeg.BC0NSZo3T0u6-6-6QaYoQ9Ub0rg; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjUxZjIzZGM4NzIwNWJiYWQ1YjMxZjFhY2EwZmYwNTI4NDMwNmVkMTUi.axnY9A.LJ0-aJLlJum-il1D8koZlD3kjUs\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swab7f900377b80<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swab1cbe7a7a8bf<\/a><\/li>\n  \n  <\/ul>\n\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Notes and Data Import<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImExN2YxNmIxMDI3Y2EwZjE3M2FhYmM4MTkwYmFkMjdjMjQ2NWNiZmEi.axqbeg.m24J418iPvRzvgbEkRU5s3wMHC4\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Notes and Data Import<\/h1>\n\n  <h2>Your notes<\/h2>\n  <ul id=\"notes\">\n  \n    <li><a href=\"\/notes\/1\">Shopping list<\/a><\/li>\n  \n    <li><a href=\"\/notes\/2\">Alice private plan<\/a><\/li>\n  \n    <li><a href=\"\/notes\/5\">private swabfb3a0bb6a53<\/a><\/li>\n  \n    <li><a href=\"\/notes\/6\">private swad674b8559f3f<\/a><\/li>\n  \n    <li><a href=\"\/notes\/7\">private swa51d578234213<\/a><\/li>\n  \n    <li><a href=\"\/notes\/8\">private swa28dc4bc79b40<\/a><\/li>\n  \n  <\/ul>\n\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -975,18 +975,18 @@
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:46 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:44 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiNTY2OThmZjBjNjBjOTllZmU4MzlkN2Q2YmRmODMyM2U0YmNkYzliYyJ9.axnY7g._KaVrXmwC69HlmvDBYu8rvtu8aM; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZjVhNjNkYzllMWI1MDYyYzNiZWQ3NzkwNjZiOWNhMmMxYmI4MDcxNCJ9.axqbdA.ruJY0Qn3gmiNclJ_4pNcrdmQy0c; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Log in<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/login\">Log in<\/a>\n      <a href=\"\/register\">Register<\/a>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Log in<\/h1>\n<form method=\"post\" action=\"\/login\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"IjU2Njk4ZmYwYzYwYzk5ZWZlODM5ZDdkNmJkZjgzMjNlNGJjZGM5YmMi.axnY7g.NVmsCOHXjMszz0HtVTPEpC8l4Ag\">\n  <label>Username <input name=\"username\" autocomplete=\"username\" required><\/label>\n  <label>Password <input name=\"password\" type=\"password\" autocomplete=\"current-password\" required><\/label>\n  <button type=\"submit\">Log in<\/button>\n<\/form>\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Log in<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/login\">Log in<\/a>\n      <a href=\"\/register\">Register<\/a>\n    \n  <\/nav>\n  <main>\n    \n    \n<h1>Log in<\/h1>\n<form method=\"post\" action=\"\/login\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"ImY1YTYzZGM5ZTFiNTA2MmMzYmVkNzc5MDY2YjljYTJjMWJiODA3MTQi.axqbdA.YaKIVlCmNBCrcKgcijsZmyUZHNY\">\n  <label>Username <input name=\"username\" autocomplete=\"username\" required><\/label>\n  <label>Password <input name=\"password\" type=\"password\" autocomplete=\"current-password\" required><\/label>\n  <button type=\"submit\">Log in<\/button>\n<\/form>\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -1026,7 +1026,7 @@
                    "target": "https:\/\/secure:8000\/import",
                    "method": "POST",
                    "headers": {
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnY-g.OOTOUUdiHi29_AiHy5KfNelHWVw",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZDJiNDIyZDI0MTAzMWEwMDk2YTcyMWIyM2I5YTRjNWIzYjZmMjQ5ZiIsInVzZXJfaWQiOjF9.axqbgA.TjYSLLiCIwPAfHlvXsKsfTD9yRg",
                        "cache-control" : "no-cache",
                        "content-length" : "136",
                        "content-type" : "application\/x-www-form-urlencoded",
@@ -1036,7 +1036,7 @@
                        "user-agent" : ""
                    },
                    "body": {
-                       "binary": "Y3NyZl90b2tlbj1Jak16WTJFM01tWmpaREF5WVRWbU1tRmlaV0l3TXpreFlUSXlabU0wWTJRNU9HUXdPRFJtT0RZaS5heG5ZLWcub2F0aWxxeU5tSGFCcnFsQ014LWhERktGbVFBJnVybD1odHRwcyUzQSUyRiUyRnphcC5leGFtcGxlLmNvbQ=="
+                       "binary": "Y3NyZl90b2tlbj1JbVF5WWpReU1tUXlOREV3TXpGaE1EQTVObUUzTWpGaU1qTmlPV0UwWXpWaU0ySTJaakkwT1dZaS5heHFiZ0EuMndUVHhOQl85QzV6VGpWNmt0Y1lLVV9QMzFNJnVybD1odHRwcyUzQSUyRiUyRnphcC5leGFtcGxlLmNvbQ=="
                    }
                },
                "webResponse": {
@@ -1052,18 +1052,18 @@
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:58 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:56 GMT",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiMzNjYTcyZmNkMDJhNWYyYWJlYjAzOTFhMjJmYzRjZDk4ZDA4NGY4NiIsInVzZXJfaWQiOjF9.axnY-g.OOTOUUdiHi29_AiHy5KfNelHWVw; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZDJiNDIyZDI0MTAzMWEwMDk2YTcyMWIyM2I5YTRjNWIzYjZmMjQ5ZiIsInVzZXJfaWQiOjF9.axqbgA.TjYSLLiCIwPAfHlvXsKsfTD9yRg; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
                        "X-Frame-Options" : "DENY"
                    },
                    "body": {
-                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Import CSV<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnY-g.oatilqyNmHaBrqlCMx-hDFKFmQA\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n      <p class=\"flash\">This URL is not an approved data source.<\/p>\n    \n    \n<h1>Import CSV data from a URL<\/h1>\n<p>The CSV must have <code>name<\/code> and <code>value<\/code> columns.<\/p>\n<form method=\"post\" action=\"\/import\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"IjMzY2E3MmZjZDAyYTVmMmFiZWIwMzkxYTIyZmM0Y2Q5OGQwODRmODYi.axnY-g.oatilqyNmHaBrqlCMx-hDFKFmQA\">\n  <label>URL <input name=\"url\" type=\"url\" value=\"https:\/\/zap.example.com\" required><\/label>\n  <button type=\"submit\">Import<\/button>\n<\/form>\n<h2>Imported rows<\/h2>\n<table id=\"imported\">\n  <tr><th>Source<\/th><th>Name<\/th><th>Value<\/th><\/tr>\n  \n<\/table>\n\n  <\/main>\n<\/body>\n<\/html>"
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Import CSV<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImQyYjQyMmQyNDEwMzFhMDA5NmE3MjFiMjNiOWE0YzViM2I2ZjI0OWYi.axqbgA.2wTTxNB_9C5zTjV6ktcYKU_P31M\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n      <p class=\"flash\">This URL is not an approved data source.<\/p>\n    \n    \n<h1>Import CSV data from a URL<\/h1>\n<p>The CSV must have <code>name<\/code> and <code>value<\/code> columns.<\/p>\n<form method=\"post\" action=\"\/import\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"ImQyYjQyMmQyNDEwMzFhMDA5NmE3MjFiMjNiOWE0YzViM2I2ZjI0OWYi.axqbgA.2wTTxNB_9C5zTjV6ktcYKU_P31M\">\n  <label>URL <input name=\"url\" type=\"url\" value=\"https:\/\/zap.example.com\" required><\/label>\n  <button type=\"submit\">Import<\/button>\n<\/form>\n<h2>Imported rows<\/h2>\n<table id=\"imported\">\n  <tr><th>Source<\/th><th>Name<\/th><th>Value<\/th><\/tr>\n  \n<\/table>\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -1108,7 +1108,7 @@
                        "Connection" : "keep-alive",
                        "Content-Length" : "143",
                        "Content-Type" : "application\/x-www-form-urlencoded",
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiNTY2OThmZjBjNjBjOTllZmU4MzlkN2Q2YmRmODMyM2U0YmNkYzliYyJ9.axnY7g._KaVrXmwC69HlmvDBYu8rvtu8aM",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZjVhNjNkYzllMWI1MDYyYzNiZWQ3NzkwNjZiOWNhMmMxYmI4MDcxNCJ9.axqbdA.ruJY0Qn3gmiNclJ_4pNcrdmQy0c",
                        "Host" : "secure:8000",
                        "Origin" : "https:\/\/secure:8000",
                        "Priority" : "u=0, i",
@@ -1121,7 +1121,7 @@
                        "User-Agent" : "Mozilla\/5.0 (X11; Linux x86_64; rv:153.0) Gecko\/20100101 Firefox\/153.0"
                    },
                    "body": {
-                       "binary": "Y3NyZl90b2tlbj1JalUyTmprNFptWXdZell3WXprNVpXWmxPRE01WkRka05tSmtaamd6TWpObE5HSmpaR001WW1NaS5heG5ZN2cuTlZtc0NPSFhqTXN6ejBIdFZUUEVwQzhsNEFnJnVzZXJuYW1lPWFsaWNlJnBhc3N3b3JkPWFsaWNlLXBhc3N3b3JkLTE="
+                       "binary": "Y3NyZl90b2tlbj1JbVkxWVRZelpHTTVaVEZpTlRBMk1tTXpZbVZrTnpjNU1EWTJZamxqWVRKak1XSmlPREEzTVRRaS5heHFiZEEuWWFLSVZsQ21OQkNyY0tnY2lqc1pteVVaSE5ZJnVzZXJuYW1lPWFsaWNlJnBhc3N3b3JkPWFsaWNlLXBhc3N3b3JkLTE="
                    }
                },
                "webResponse": {
@@ -1137,12 +1137,12 @@
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:52 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:50 GMT",
                        "Location" : "\/",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axnY9A.6Dhdi7uVJkeO1cqh2arq4XR151w; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axqbeg.rZxUfUoof1rUqDRlCBMTQbOr_Y4; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
@@ -1194,7 +1194,7 @@
                        "Connection" : "keep-alive",
                        "Content-Length" : "143",
                        "Content-Type" : "application\/x-www-form-urlencoded",
-                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiNTY2OThmZjBjNjBjOTllZmU4MzlkN2Q2YmRmODMyM2U0YmNkYzliYyJ9.axnY7g._KaVrXmwC69HlmvDBYu8rvtu8aM",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZjVhNjNkYzllMWI1MDYyYzNiZWQ3NzkwNjZiOWNhMmMxYmI4MDcxNCJ9.axqbdA.ruJY0Qn3gmiNclJ_4pNcrdmQy0c",
                        "Host" : "secure:8000",
                        "Origin" : "https:\/\/secure:8000",
                        "Priority" : "u=0, i",
@@ -1207,7 +1207,7 @@
                        "User-Agent" : "Mozilla\/5.0 (X11; Linux x86_64; rv:153.0) Gecko\/20100101 Firefox\/153.0"
                    },
                    "body": {
-                       "binary": "Y3NyZl90b2tlbj1JalUyTmprNFptWXdZell3WXprNVpXWmxPRE01WkRka05tSmtaamd6TWpObE5HSmpaR001WW1NaS5heG5ZN2cuTlZtc0NPSFhqTXN6ejBIdFZUUEVwQzhsNEFnJnVzZXJuYW1lPWFsaWNlJnBhc3N3b3JkPWFsaWNlLXBhc3N3b3JkLTE="
+                       "binary": "Y3NyZl90b2tlbj1JbVkxWVRZelpHTTVaVEZpTlRBMk1tTXpZbVZrTnpjNU1EWTJZamxqWVRKak1XSmlPREEzTVRRaS5heHFiZEEuWWFLSVZsQ21OQkNyY0tnY2lqc1pteVVaSE5ZJnVzZXJuYW1lPWFsaWNlJnBhc3N3b3JkPWFsaWNlLXBhc3N3b3JkLTE="
                    }
                },
                "webResponse": {
@@ -1223,12 +1223,12 @@
                        "Content-Type" : "text\/html; charset=utf-8",
                        "Cross-Origin-Opener-Policy" : "same-origin",
                        "Cross-Origin-Resource-Policy" : "same-origin",
-                       "Date" : "Wed, 09 Dec 2026 22:40:52 GMT",
+                       "Date" : "Thu, 10 Dec 2026 12:30:50 GMT",
                        "Location" : "\/",
                        "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
                        "Referrer-Policy" : "same-origin",
                        "Server" : "gunicorn",
-                       "Set-Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axnY9A.6Dhdi7uVJkeO1cqh2arq4XR151w; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Set-Cookie" : "__Host-session=eyJ1c2VyX2lkIjoxfQ.axqbeg.rZxUfUoof1rUqDRlCBMTQbOr_Y4; Secure; HttpOnly; Path=\/; SameSite=Lax",
                        "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
                        "Vary" : "Cookie",
                        "X-Content-Type-Options" : "nosniff",
@@ -1236,6 +1236,162 @@
                    },
                    "body": {
                        "text": "<!doctype html>\n<html lang=en>\n<title>Redirecting...<\/title>\n<h1>Redirecting...<\/h1>\n<p>You should be redirected automatically to the target URL: <a href=\"\/\">\/<\/a>. If not, click the link.\n"
+                   },
+                   "noResponseReceived": false
+               }
+            },
+            {
+               "level": "none",
+               "locations": [
+                  {
+                     "physicalLocation": {
+                        "artifactLocation": {
+                           "uri": "https:\/\/secure:8000\/import"
+                        },
+                        
+                        "region": {
+                           "startLine": 1,
+                           
+                           "snippet": {
+                               "text": ""
+                           }
+                        }
+                     },
+                     "properties": {
+                         "attack": "https:\/\/zap.example.com OR 1=1"
+                     }
+                  }
+               ],
+               "message": {
+                  "text": "The page results were successfully manipulated using the boolean conditions [https:\/\/zap.example.com AND 1=1] and [https:\/\/zap.example.com OR 1=1]\nThe parameter value being modified was stripped from the HTML output for the purposes of the comparison.\nData was NOT returned for the original parameter.\nThe vulnerability was detected by successfully retrieving more data than originally returned, by manipulating the parameter."
+               },
+               "ruleId": "40018",
+               "webRequest": {
+                   "protocol": "HTTP",
+                   "version": "1.1",
+                   "target": "https:\/\/secure:8000\/import",
+                   "method": "POST",
+                   "headers": {
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZjliZWM3OTkzZDQ0NjQwMzc4NmVkNWI5MzFiYmVmM2Q2ODE5YmI2MyIsInVzZXJfaWQiOjF9.axqbnA._sarKftAf9DmAuNh59rAq0ocTQM",
+                       "cache-control" : "no-cache",
+                       "content-length" : "146",
+                       "content-type" : "application\/x-www-form-urlencoded",
+                       "host" : "secure:8000",
+                       "pragma" : "no-cache",
+                       "referer" : "https:\/\/secure:8000\/import",
+                       "user-agent" : ""
+                   },
+                   "body": {
+                       "binary": "Y3NyZl90b2tlbj1JbVk1WW1Wak56azVNMlEwTkRZME1ETTNPRFpsWkRWaU9UTXhZbUpsWmpOa05qZ3hPV0ppTmpNaS5heHFibncud2h2bF81ZlFDNG96QUd0dzJ4NE9ZM1BWMVR3JnVybD1odHRwcyUzQSUyRiUyRnphcC5leGFtcGxlLmNvbStBTkQrMSUzRDE="
+                   }
+               },
+               "webResponse": {
+                   "statusCode": 400,
+                   "reasonPhrase": "BAD REQUEST",
+                   "protocol": "HTTP",
+                   "version": "1.1",
+                   "headers": {
+                       "Cache-Control" : "no-store",
+                       "Connection" : "keep-alive",
+                       "Content-Length" : "1376",
+                       "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+                       "Content-Type" : "text\/html; charset=utf-8",
+                       "Cross-Origin-Opener-Policy" : "same-origin",
+                       "Cross-Origin-Resource-Policy" : "same-origin",
+                       "Date" : "Thu, 10 Dec 2026 12:31:27 GMT",
+                       "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
+                       "Referrer-Policy" : "same-origin",
+                       "Server" : "gunicorn",
+                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZjliZWM3OTkzZDQ0NjQwMzc4NmVkNWI5MzFiYmVmM2Q2ODE5YmI2MyIsInVzZXJfaWQiOjF9.axqbnw.pY6e7gBBYci4ti22M2mNABPBLdk; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
+                       "Vary" : "Cookie",
+                       "X-Content-Type-Options" : "nosniff",
+                       "X-Frame-Options" : "DENY"
+                   },
+                   "body": {
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Import CSV<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImY5YmVjNzk5M2Q0NDY0MDM3ODZlZDViOTMxYmJlZjNkNjgxOWJiNjMi.axqbnw.whvl_5fQC4ozAGtw2x4OY3PV1Tw\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n      <p class=\"flash\">This URL is not an approved data source.<\/p>\n    \n    \n<h1>Import CSV data from a URL<\/h1>\n<p>The CSV must have <code>name<\/code> and <code>value<\/code> columns.<\/p>\n<form method=\"post\" action=\"\/import\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"ImY5YmVjNzk5M2Q0NDY0MDM3ODZlZDViOTMxYmJlZjNkNjgxOWJiNjMi.axqbnw.whvl_5fQC4ozAGtw2x4OY3PV1Tw\">\n  <label>URL <input name=\"url\" type=\"url\" value=\"https:\/\/zap.example.com AND 1=1\" required><\/label>\n  <button type=\"submit\">Import<\/button>\n<\/form>\n<h2>Imported rows<\/h2>\n<table id=\"imported\">\n  <tr><th>Source<\/th><th>Name<\/th><th>Value<\/th><\/tr>\n  \n<\/table>\n\n  <\/main>\n<\/body>\n<\/html>"
+                   },
+                   "noResponseReceived": false
+               }
+            },
+            {
+               "level": "none",
+               "locations": [
+                  {
+                     "physicalLocation": {
+                        "artifactLocation": {
+                           "uri": "https:\/\/secure:8000\/login"
+                        },
+                        
+                        "region": {
+                           "startLine": 1,
+                           
+                           "snippet": {
+                               "text": ""
+                           }
+                        }
+                     },
+                     "properties": {
+                         "attack": "alice-password-1 AND 1=1 -- "
+                     }
+                  }
+               ],
+               "message": {
+                  "text": "The page results were successfully manipulated using the boolean conditions [alice-password-1 AND 1=1 -- ] and [alice-password-1 AND 1=2 -- ]\nThe parameter value being modified was stripped from the HTML output for the purposes of the comparison.\nData was returned for the original parameter.\nThe vulnerability was detected by successfully restricting the data originally returned, by manipulating the parameter."
+               },
+               "ruleId": "40018",
+               "webRequest": {
+                   "protocol": "HTTP",
+                   "version": "1.1",
+                   "target": "https:\/\/secure:8000\/login",
+                   "method": "POST",
+                   "headers": {
+                       "Accept" : "text\/html,application\/xhtml+xml,application\/xml;q=0.9,*\/*;q=0.8",
+                       "Accept-Language" : "en-US,en;q=0.9",
+                       "Connection" : "keep-alive",
+                       "Content-Type" : "application\/x-www-form-urlencoded",
+                       "Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZjliZWM3OTkzZDQ0NjQwMzc4NmVkNWI5MzFiYmVmM2Q2ODE5YmI2MyIsInVzZXJfaWQiOjF9.axqboA.oPlRwunlUKTy4Et9-Vnwj91KI0M",
+                       "Host" : "secure:8000",
+                       "Origin" : "https:\/\/secure:8000",
+                       "Priority" : "u=0, i",
+                       "Referer" : "https:\/\/secure:8000\/login",
+                       "Sec-Fetch-Dest" : "document",
+                       "Sec-Fetch-Mode" : "navigate",
+                       "Sec-Fetch-Site" : "same-origin",
+                       "Sec-Fetch-User" : "?1",
+                       "Upgrade-Insecure-Requests" : "1",
+                       "User-Agent" : "Mozilla\/5.0 (X11; Linux x86_64; rv:153.0) Gecko\/20100101 Firefox\/153.0",
+                       "content-length" : "157"
+                   },
+                   "body": {
+                       "binary": "Y3NyZl90b2tlbj1JbVk1WW1Wak56azVNMlEwTkRZME1ETTNPRFpsWkRWaU9UTXhZbUpsWmpOa05qZ3hPV0ppTmpNaS5heHFib0Eubkxoamo2T3RhMEdlU1JYaDVueHNKcmROUE9FJnVzZXJuYW1lPWFsaWNlJnBhc3N3b3JkPWFsaWNlLXBhc3N3b3JkLTErQU5EKzElM0QxKy0tKw=="
+                   }
+               },
+               "webResponse": {
+                   "statusCode": 429,
+                   "reasonPhrase": "TOO MANY REQUESTS",
+                   "protocol": "HTTP",
+                   "version": "1.1",
+                   "headers": {
+                       "Cache-Control" : "no-store",
+                       "Connection" : "keep-alive",
+                       "Content-Length" : "1275",
+                       "Content-Security-Policy" : "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+                       "Content-Type" : "text\/html; charset=utf-8",
+                       "Cross-Origin-Opener-Policy" : "same-origin",
+                       "Cross-Origin-Resource-Policy" : "same-origin",
+                       "Date" : "Thu, 10 Dec 2026 12:31:28 GMT",
+                       "Permissions-Policy" : "camera=(), microphone=(), geolocation=()",
+                       "Referrer-Policy" : "same-origin",
+                       "Server" : "gunicorn",
+                       "Set-Cookie" : "__Host-session=eyJjc3JmX3Rva2VuIjoiZjliZWM3OTkzZDQ0NjQwMzc4NmVkNWI5MzFiYmVmM2Q2ODE5YmI2MyIsInVzZXJfaWQiOjF9.axqboA.oPlRwunlUKTy4Et9-Vnwj91KI0M; Secure; HttpOnly; Path=\/; SameSite=Lax",
+                       "Strict-Transport-Security" : "max-age=31536000; includeSubDomains",
+                       "Vary" : "Cookie",
+                       "X-Content-Type-Options" : "nosniff",
+                       "X-Frame-Options" : "DENY"
+                   },
+                   "body": {
+                       "text": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Log in<\/title>\n  <link rel=\"stylesheet\" href=\"\/static\/style.css\">\n<\/head>\n<body>\n  \n  <nav>\n    <a href=\"\/\">Home<\/a>\n    <a href=\"\/comments\">Comments<\/a>\n    \n      <a href=\"\/notes\/new\">New note<\/a>\n      <a href=\"\/search\">Search<\/a>\n      <a href=\"\/import\">Import<\/a>\n      <form class=\"inline\" method=\"post\" action=\"\/logout\">\n        <input type=\"hidden\" name=\"csrf_token\" value=\"ImY5YmVjNzk5M2Q0NDY0MDM3ODZlZDViOTMxYmJlZjNkNjgxOWJiNjMi.axqboA.nLhjj6Ota0GeSRXh5nxsJrdNPOE\">\n        <button type=\"submit\">Log out (alice)<\/button>\n      <\/form>\n    \n  <\/nav>\n  <main>\n    \n      <p class=\"flash\">Too many failed login attempts. Wait a minute and try again.<\/p>\n    \n    \n<h1>Log in<\/h1>\n<form method=\"post\" action=\"\/login\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"ImY5YmVjNzk5M2Q0NDY0MDM3ODZlZDViOTMxYmJlZjNkNjgxOWJiNjMi.axqboA.nLhjj6Ota0GeSRXh5nxsJrdNPOE\">\n  <label>Username <input name=\"username\" autocomplete=\"username\" required><\/label>\n  <label>Password <input name=\"password\" type=\"password\" autocomplete=\"current-password\" required><\/label>\n  <button type=\"submit\">Log in<\/button>\n<\/form>\n\n  <\/main>\n<\/body>\n<\/html>"
                    },
                    "noResponseReceived": false
                }
@@ -1270,6 +1426,11 @@
                      "guid": "34782a59-653a-3101-9472-c42338c40ddd",
                      "helpUri": "https:\/\/cwe.mitre.org\/data\/definitions\/20.html",
                      "id": "20"
+                  },
+                  {
+                     "guid": "ff0466a9-1201-3bed-930e-db9d31099304",
+                     "helpUri": "https:\/\/cwe.mitre.org\/data\/definitions\/89.html",
+                     "id": "89"
                   },
                   {
                      "guid": "56c8f6e7-8a2b-3b10-b0db-7fd2adb291eb",
@@ -1434,6 +1595,44 @@
                      ],
                      "shortDescription": {
                         "text": "Session Management Response Identified"
+                     }
+                  },
+                  {
+                     "id": "40018",
+                     "defaultConfiguration": {
+                        "level": "none"
+                     },
+                     "fullDescription": {
+                        "text": "SQL injection may be possible."
+                     },
+                     "name": "SQL Injection",
+                     "properties": {
+                            "references": [
+                                "https:\/\/cheatsheetseries.owasp.org\/cheatsheets\/SQL_Injection_Prevention_Cheat_Sheet.html"
+                            ],
+                            "solution": {
+                                "text": "Do not trust client side input, even if there is client side validation in place.\nIn general, type check all data on the server side.\nIf the application uses JDBC, use PreparedStatement or CallableStatement, with parameters passed by '?'\nIf the application uses ASP, use ADO Command Objects with strong type checking and parameterized queries.\nIf database Stored Procedures can be used, use them.\nDo *not* concatenate strings into queries in the stored procedure, or use 'exec', 'exec immediate', or equivalent functionality!\nDo not create dynamic SQL queries using simple string concatenation.\nEscape all data received from the client.\nApply an 'allow list' of allowed characters, or a 'deny list' of disallowed characters in user input.\nApply the principle of least privilege by using the least privileged database user possible.\nIn particular, avoid using the 'sa' or 'db-owner' database users. This does not eliminate SQL injection, but minimizes its impact.\nGrant the minimum database access that is necessary for the application."
+                            },
+                            "confidence": "false-positive"
+                     },
+                     "relationships": [ 
+                        {
+                           "kinds": [
+                              "superset"
+                           ],
+                           "target": {
+                              "guid":"ff0466a9-1201-3bed-930e-db9d31099304",
+                              "id": "89",
+                              "toolComponent": {
+                                 "guid": "b000a760-3e52-3565-a35c-f61369da53b7",
+                                 "name": "CWE"
+                              }
+                           }
+                        }
+                        
+                     ],
+                     "shortDescription": {
+                        "text": "SQL Injection"
                      }
                   }
                   

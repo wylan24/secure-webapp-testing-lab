@@ -2,7 +2,7 @@ F.FFFFFFFFFFFF.FFFFFF.FFF                                                [100%]
 =================================== FAILURES ===================================
 __________________ test_repeated_failed_logins_are_throttled ___________________
 
-marker = 'swa69f893c08644'
+marker = 'swaa3bd2669fa5a'
 
     def test_repeated_failed_logins_are_throttled(marker):
         # Register a throwaway account so the test never locks out alice/bob/admin.
@@ -18,18 +18,18 @@ E       assert 429 in [401, 401, 401, 401, 401, 401, ...]
 tests/security/test_swa_athn_01_login_throttling.py:12: AssertionError
 _______________________ test_other_user_cannot_read_note _______________________
 
-bob = <conftest.Client object at 0x74b45a690910>
-alice_note = (5, 'swae5e0e10de75d')
+bob = <conftest.Client object at 0x779a05d28910>
+alice_note = (5, 'swa31a43e7cd840')
 
     def test_other_user_cannot_read_note(bob, alice_note):
         note_id, marker = alice_note
         r = bob.get(f"/notes/{note_id}")
 >       assert f"secret body {marker}" not in r.text, "Bob read Alice's private note"
 E       AssertionError: Bob read Alice's private note
-E       assert 'secret body...e5e0e10de75d' not in '<!doctype h...dy>\n</html>'
+E       assert 'secret body...31a43e7cd840' not in '<!doctype h...dy>\n</html>'
 E         
-E         'secret body swae5e0e10de75d' is contained here:
-E           ote-body">secret body swae5e0e10de75d</pre>
+E         'secret body swa31a43e7cd840' is contained here:
+E           ote-body">secret body swa31a43e7cd840</pre>
 E           <p><a href="/notes/5/edit">Edit</a></p>
 E           
 E             </main>
@@ -39,9 +39,9 @@ E           </html>
 tests/security/test_swa_athz_01_idor.py:19: AssertionError
 _______________________ test_other_user_cannot_edit_note _______________________
 
-alice = <conftest.Client object at 0x74b45a688b00>
-bob = <conftest.Client object at 0x74b45a690910>
-alice_note = (6, 'swa64deacfdbb79')
+alice = <conftest.Client object at 0x779a05d18b00>
+bob = <conftest.Client object at 0x779a05d28910>
+alice_note = (6, 'swa57dc57c6f71b')
 
     def test_other_user_cannot_edit_note(alice, bob, alice_note):
         note_id, marker = alice_note
@@ -92,7 +92,7 @@ E         ...Full output truncated, use '-vv' to show
 tests/security/test_swa_conf_01_secret_and_debug.py:26: AssertionError
 ________________ test_errors_do_not_show_debugger_or_traceback _________________
 
-alice = <conftest.Client object at 0x74b45a688b00>
+alice = <conftest.Client object at 0x779a05d18b00>
 
     def test_errors_do_not_show_debugger_or_traceback(alice):
         # An invalid URL makes the HTTP library raise an exception inside the import.
@@ -107,7 +107,7 @@ E           raceback">Traceback <em>(most recent call last)</em></h2>
 E         ?           +++++++++
 E           <div class="traceback">
 E             <h3></h3>
-E             <ul><li><div class="frame" id="frame-123186968256064">...
+E             <ul><li><div class="frame" id="frame-140643541917088">...
 E         
 E         ...Full output truncated, use '-vv' to show
 
@@ -155,7 +155,7 @@ __________________________ test_session_cookie_flags ___________________________
         lower = set_cookie.lower()
 >       assert "; secure" in lower, "session cookie lacks Secure"
 E       AssertionError: session cookie lacks Secure
-E       assert '; secure' in 'session=eyj1c2vyx2lkijoxfq.axnwjg.ijtlbjmjotdvy17ecllhfflzrye; path=/'
+E       assert '; secure' in 'session=eyj1c2vyx2lkijoxfq.axqzjq.2wrmeflulioxd_qbo4wlbjfytgy; path=/'
 
 tests/security/test_swa_conf_02_headers_and_cookies.py:38: AssertionError
 ____________________________ test_served_over_https ____________________________
@@ -166,8 +166,8 @@ base_url = 'http://vulnerable:8000'
 >       assert base_url.startswith("https://"), "application served over plain HTTP"
 E       AssertionError: application served over plain HTTP
 E       assert False
-E        +  where False = <built-in method startswith of str object at 0x74b45b11fdf0>('https://')
-E        +    where <built-in method startswith of str object at 0x74b45b11fdf0> = 'http://vulnerable:8000'.startswith
+E        +  where False = <built-in method startswith of str object at 0x779a061dc830>('https://')
+E        +    where <built-in method startswith of str object at 0x779a061dc830> = 'http://vulnerable:8000'.startswith
 
 tests/security/test_swa_conf_02_headers_and_cookies.py:44: AssertionError
 __________________________ test_hash_is_not_plain_md5 __________________________
@@ -180,12 +180,12 @@ passwords = <module 'target_passwords' from '/src/app/vulnerable/passwords.py'>
 >       assert stored != hashlib.md5(pw.encode()).hexdigest(), "password stored as plain MD5"
 E       AssertionError: password stored as plain MD5
 E       assert '9cc2ae8a1ba7a93da39b46fc1019c481' != '9cc2ae8a1ba7a93da39b46fc1019c481'
-E        +  where '9cc2ae8a1ba7a93da39b46fc1019c481' = <built-in method hexdigest of _hashlib.HASH object at 0x74b45a91a0f0>()
-E        +    where <built-in method hexdigest of _hashlib.HASH object at 0x74b45a91a0f0> = <md5 _hashlib.HASH object @ 0x74b45a91a0f0>.hexdigest
-E        +      where <md5 _hashlib.HASH object @ 0x74b45a91a0f0> = <built-in function openssl_md5>(b'correct horse battery staple')
+E        +  where '9cc2ae8a1ba7a93da39b46fc1019c481' = <built-in method hexdigest of _hashlib.HASH object at 0x779a05fa9e10>()
+E        +    where <built-in method hexdigest of _hashlib.HASH object at 0x779a05fa9e10> = <md5 _hashlib.HASH object @ 0x779a05fa9e10>.hexdigest
+E        +      where <md5 _hashlib.HASH object @ 0x779a05fa9e10> = <built-in function openssl_md5>(b'correct horse battery staple')
 E        +        where <built-in function openssl_md5> = hashlib.md5
-E        +        and   b'correct horse battery staple' = <built-in method encode of str object at 0x74b45ab97960>()
-E        +          where <built-in method encode of str object at 0x74b45ab97960> = 'correct horse battery staple'.encode
+E        +        and   b'correct horse battery staple' = <built-in method encode of str object at 0x779a0621ca80>()
+E        +          where <built-in method encode of str object at 0x779a0621ca80> = 'correct horse battery staple'.encode
 
 tests/security/test_swa_cryp_01_password_hashing.py:25: AssertionError
 _____________________________ test_hash_is_salted ______________________________
@@ -197,10 +197,10 @@ passwords = <module 'target_passwords' from '/src/app/vulnerable/passwords.py'>
 >       assert passwords.hash_password(pw) != passwords.hash_password(pw), "equal passwords give equal hashes (no salt)"
 E       AssertionError: equal passwords give equal hashes (no salt)
 E       assert '3fde1d433d27eb78238f2ccb6084adb3' != '3fde1d433d27eb78238f2ccb6084adb3'
-E        +  where '3fde1d433d27eb78238f2ccb6084adb3' = <function hash_password at 0x74b45a6c8220>('same-password')
-E        +    where <function hash_password at 0x74b45a6c8220> = <module 'target_passwords' from '/src/app/vulnerable/passwords.py'>.hash_password
-E        +  and   '3fde1d433d27eb78238f2ccb6084adb3' = <function hash_password at 0x74b45a6c8220>('same-password')
-E        +    where <function hash_password at 0x74b45a6c8220> = <module 'target_passwords' from '/src/app/vulnerable/passwords.py'>.hash_password
+E        +  where '3fde1d433d27eb78238f2ccb6084adb3' = <function hash_password at 0x779a05d58220>('same-password')
+E        +    where <function hash_password at 0x779a05d58220> = <module 'target_passwords' from '/src/app/vulnerable/passwords.py'>.hash_password
+E        +  and   '3fde1d433d27eb78238f2ccb6084adb3' = <function hash_password at 0x779a05d58220>('same-password')
+E        +    where <function hash_password at 0x779a05d58220> = <module 'target_passwords' from '/src/app/vulnerable/passwords.py'>.hash_password
 
 tests/security/test_swa_cryp_01_password_hashing.py:31: AssertionError
 ________________________ test_hash_is_deliberately_slow ________________________
@@ -214,13 +214,13 @@ passwords = <module 'target_passwords' from '/src/app/vulnerable/passwords.py'>
         # MD5 takes microseconds. A password hashing function (scrypt, Argon2, bcrypt,
         # PBKDF2 with a high iteration count) takes tens of milliseconds by design.
 >       assert elapsed > 0.01, f"hashing took {elapsed * 1000:.3f} ms - too fast to resist brute force"
-E       AssertionError: hashing took 0.013 ms - too fast to resist brute force
-E       assert 1.2599999990925426e-05 > 0.01
+E       AssertionError: hashing took 0.009 ms - too fast to resist brute force
+E       assert 9.000000090964022e-06 > 0.01
 
 tests/security/test_swa_cryp_01_password_hashing.py:40: AssertionError
 ______________ test_union_injection_does_not_leak_password_hashes ______________
 
-bob = <conftest.Client object at 0x74b45a690910>
+bob = <conftest.Client object at 0x779a05d28910>
 
     def test_union_injection_does_not_leak_password_hashes(bob):
         r = bob.get("/search", params={"q": UNION_PAYLOAD})
@@ -235,7 +235,7 @@ E         '<td>admin</td>' is contained here:
 E           3</td><td>admin</td><td>cf07f7280ad2b21b0bafd1397013e011</td></tr>
 E         ?  ++++++++++++++
 E             
-E             <tr><td>4</td><td>userswa69f893c08644</td><td>2982665fcbaef8b9451789e6dbb66379</td></tr>
+E             <tr><td>4</td><td>userswaa3bd2669fa5a</td><td>0de461e9c8773d8db828c635db58ec23</td></tr>
 E             ...
 E         
 E         ...Full output truncated, use '-vv' to show
@@ -243,7 +243,7 @@ E         ...Full output truncated, use '-vv' to show
 tests/security/test_swa_inpv_01_sql_injection.py:13: AssertionError
 _______________ test_tautology_does_not_return_other_users_notes _______________
 
-bob = <conftest.Client object at 0x74b45a690910>
+bob = <conftest.Client object at 0x779a05d28910>
 
     def test_tautology_does_not_return_other_users_notes(bob):
         r = bob.get("/search", params={"q": TAUTOLOGY_PAYLOAD})
@@ -264,8 +264,8 @@ E         ...Full output truncated, use '-vv' to show
 tests/security/test_swa_inpv_01_sql_injection.py:20: AssertionError
 ________________________ test_comment_markup_is_escaped ________________________
 
-alice = <conftest.Client object at 0x74b45a688b00>
-anon = <conftest.Client object at 0x74b45a7eebe0>, marker = 'swa605b8f022c81'
+alice = <conftest.Client object at 0x779a05d18b00>
+anon = <conftest.Client object at 0x779a05e7ebe0>, marker = 'swaa97f62a33aba'
 
     def test_comment_markup_is_escaped(alice, anon, marker):
         payload = f'<script>window.{marker}=1</script><img src=x onerror="window.{marker}=2">'
@@ -275,10 +275,10 @@ anon = <conftest.Client object at 0x74b45a7eebe0>, marker = 'swa605b8f022c81'
         assert marker in page, "comment was not stored at all - test cannot judge escaping"
 >       assert f"<script>window.{marker}=1</script>" not in page, "raw <script> served to visitors"
 E       AssertionError: raw <script> served to visitors
-E       assert '<script>win...1=1</script>' not in '<!doctype h...dy>\n</html>'
+E       assert '<script>win...a=1</script>' not in '<!doctype h...dy>\n</html>'
 E         
-E         '<script>window.swa...8f022c81=1</script>' is contained here:
-E           nt-body"><script>window.swa605b8f022c81=1</script><img src=x onerror="window.swa605b8f022c81=2"></span></li>
+E         '<script>window.swa...62a33aba=1</script>' is contained here:
+E           nt-body"><script>window.swaa97f62a33aba=1</script><img src=x onerror="window.swaa97f62a33aba=2"></span></li>
 E         ?           +++++++++++++++++++++++++++++++++++++++++
 E           
 E             
@@ -289,7 +289,7 @@ E         ...Full output truncated, use '-vv' to show
 tests/security/test_swa_inpv_02_stored_xss.py:10: AssertionError
 _______________________ test_loopback_url_is_not_fetched _______________________
 
-alice = <conftest.Client object at 0x74b45a688b00>
+alice = <conftest.Client object at 0x779a05d18b00>
 
     def test_loopback_url_is_not_fetched(alice):
         r = alice.post_form("/import", {"url": LOOPBACK_URL})
@@ -311,7 +311,7 @@ E         ...Full output truncated, use '-vv' to show)
 tests/security/test_swa_inpv_03_ssrf.py:18: AssertionError
 _____________ test_metadata_address_is_rejected_without_connecting _____________
 
-alice = <conftest.Client object at 0x74b45a688b00>
+alice = <conftest.Client object at 0x779a05d18b00>
 
     def test_metadata_address_is_rejected_without_connecting(alice):
         r = alice.post_form("/import", {"url": METADATA_URL})
@@ -323,7 +323,7 @@ E        +  where '<!doctype html>\n<html lang=en>\n  <head>\n    <title>request
 tests/security/test_swa_inpv_03_ssrf.py:23: AssertionError
 ____________________ test_internal_service_is_not_reachable ____________________
 
-alice = <conftest.Client object at 0x74b45a688b00>
+alice = <conftest.Client object at 0x779a05d18b00>
 
     @pytest.mark.skipif(LAB != "docker", reason="internal service only exists in the docker compose lab")
     def test_internal_service_is_not_reachable(alice):
@@ -344,8 +344,8 @@ E         ...Full output truncated, use '-vv' to show
 tests/security/test_swa_inpv_03_ssrf.py:29: AssertionError
 _________________ test_comment_post_without_token_is_rejected __________________
 
-alice = <conftest.Client object at 0x74b45a688b00>
-anon = <conftest.Client object at 0x74b45a621650>, marker = 'swaea3d96198f3d'
+alice = <conftest.Client object at 0x779a05d18b00>
+anon = <conftest.Client object at 0x779a05cb1650>, marker = 'swa24dcd3102ba9'
 
     def test_comment_post_without_token_is_rejected(alice, anon, marker):
         r = _cross_site_post(alice, "/comments", {"body": f"posted by CSRF {marker}"})
@@ -357,7 +357,7 @@ E        +  where 302 = <Response [302]>.status_code
 tests/security/test_swa_sess_01_csrf.py:27: AssertionError
 __________________ test_note_create_without_token_is_rejected __________________
 
-alice = <conftest.Client object at 0x74b45a688b00>, marker = 'swa8addbf807f2f'
+alice = <conftest.Client object at 0x779a05d18b00>, marker = 'swa707b430fbc67'
 
     def test_note_create_without_token_is_rejected(alice, marker):
         r = _cross_site_post(alice, "/notes/new", {"title": f"csrf {marker}", "body": "x"})
@@ -406,5 +406,5 @@ FAILED tests/security/test_swa_inpv_03_ssrf.py::test_internal_service_is_not_rea
 FAILED tests/security/test_swa_sess_01_csrf.py::test_comment_post_without_token_is_rejected
 FAILED tests/security/test_swa_sess_01_csrf.py::test_note_create_without_token_is_rejected
 FAILED tests/security/test_swa_supp_01_dependencies.py::test_pinned_versions_are_not_known_vulnerable
-22 failed, 3 passed in 1.09s
+22 failed, 3 passed in 1.11s
 exit=1

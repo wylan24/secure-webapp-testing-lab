@@ -2,8 +2,8 @@
   "phase": "before",
   "app": "app/vulnerable",
   "target_url": "http://vulnerable:8000",
-  "date_utc": "2026-12-09T22:38:22Z",
-  "git_commit": "89ff5a359b7061149864765e7a89d9ae84f27f28",
+  "date_utc": "2026-12-10T12:28:13Z",
+  "git_commit": "aced8c50ad9faa660db850a4aed00227fe661ced",
   "git_dirty": false,
   "tools": {
     "semgrep": "1.189.0",
@@ -19,6 +19,6 @@
     "gitleaks": "ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
     "osv-scanner": "ghcr.io/google/osv-scanner@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde",
     "zap": "ghcr.io/zaproxy/zaproxy@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
-    "tools": "swa-lab-tools@sha256:61baae94cfa029b2523a09dbbd38360bc85bbc0c041d87f3b33c9c38dcaf2782"
+    "tools": "swa-lab-tools@sha256:2ed9745f819c6c40b881291fd2741925eabcc3d203becd3930b40f15d44f5eee"
   }
 }

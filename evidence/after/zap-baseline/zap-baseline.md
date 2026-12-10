@@ -19,8 +19,8 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
-| Low | Warning |  | ZAP errors logged - see the zap.log file for details | 11    |
-| Info | Informational |  | Percentage of network failures | 50 % |
+| Low | Warning |  | ZAP errors logged - see the zap.log file for details | 13    |
+| Info | Informational |  | Percentage of network failures | 53 % |
 | Info | Informational | https://secure:8000 | Percentage of responses with status code 2xx | 58 % |
 | Info | Informational | https://secure:8000 | Percentage of responses with status code 4xx | 41 % |
 | Info | Informational | https://secure:8000 | Percentage of endpoints with content type text/css | 10 % |
@@ -42,7 +42,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | --- | --- | --- |
 | Authentication Request Identified | Informational | 1 |
 | Re-examine Cache-control Directives | Informational | 5 |
-| Session Management Response Identified | Informational | 3 |
+| Session Management Response Identified | Informational | 4 |
 
 
 
@@ -167,8 +167,8 @@ For secure content, ensure the cache-control HTTP header is set with "no-cache, 
 
 The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to "Auto-Detect" then this rule will change the session management to use the tokens identified.
 
-* URL: https://secure:8000/login
-  * Node Name: `https://secure:8000/login`
+* URL: https://secure:8000/register
+  * Node Name: `https://secure:8000/register`
   * Method: `GET`
   * Parameter: `__Host-session`
   * Attack: ``
@@ -188,9 +188,16 @@ The given response has been identified as containing a session management token.
   * Attack: ``
   * Evidence: `__Host-session`
   * Other Info: `cookie:__Host-session`
+* URL: https://secure:8000/login
+  * Node Name: `https://secure:8000/login ()(csrf_token,password,username)`
+  * Method: `POST`
+  * Parameter: `__Host-session`
+  * Attack: ``
+  * Evidence: `__Host-session`
+  * Other Info: `cookie:__Host-session`
 
 
-Instances: 3
+Instances: 4
 
 ### Solution
 

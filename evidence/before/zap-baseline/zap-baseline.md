@@ -19,8 +19,8 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
-| Low | Warning |  | ZAP errors logged - see the zap.log file for details | 10    |
-| Info | Informational |  | Percentage of network failures | 47 % |
+| Low | Warning |  | ZAP errors logged - see the zap.log file for details | 11    |
+| Info | Informational |  | Percentage of network failures | 50 % |
 | Info | Informational | http://vulnerable:8000 | Percentage of responses with status code 2xx | 58 % |
 | Info | Informational | http://vulnerable:8000 | Percentage of responses with status code 4xx | 41 % |
 | Info | Informational | http://vulnerable:8000 | Percentage of endpoints with content type text/css | 10 % |
@@ -179,9 +179,9 @@ Content Security Policy (CSP) is an added layer of security that helps to detect
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
-* URL: http://vulnerable:8000/login
-  * Node Name: `http://vulnerable:8000/login ()(password,username)`
-  * Method: `POST`
+* URL: http://vulnerable:8000/x
+  * Node Name: `http://vulnerable:8000/x`
+  * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: ``
@@ -297,15 +297,8 @@ The web/application server is leaking version information via the "Server" HTTP 
   * Attack: ``
   * Evidence: `Werkzeug/3.1.9 Python/3.13.18`
   * Other Info: ``
-* URL: http://vulnerable:8000/comments
-  * Node Name: `http://vulnerable:8000/comments`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `Werkzeug/3.1.9 Python/3.13.18`
-  * Other Info: ``
-* URL: http://vulnerable:8000/robots.txt
-  * Node Name: `http://vulnerable:8000/robots.txt`
+* URL: http://vulnerable:8000/register
+  * Node Name: `http://vulnerable:8000/register`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -320,6 +313,13 @@ The web/application server is leaking version information via the "Server" HTTP 
   * Other Info: ``
 * URL: http://vulnerable:8000/static/style.css
   * Node Name: `http://vulnerable:8000/static/style.css`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `Werkzeug/3.1.9 Python/3.13.18`
+  * Other Info: ``
+* URL: http://vulnerable:8000/x
+  * Node Name: `http://vulnerable:8000/x`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -382,8 +382,8 @@ At "High" threshold this scan rule will not alert on client or server error resp
   * Evidence: ``
   * Other Info: `This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.
 At "High" threshold this scan rule will not alert on client or server error responses.`
-* URL: http://vulnerable:8000/login
-  * Node Name: `http://vulnerable:8000/login`
+* URL: http://vulnerable:8000/register
+  * Node Name: `http://vulnerable:8000/register`
   * Method: `GET`
   * Parameter: `x-content-type-options`
   * Attack: ``
