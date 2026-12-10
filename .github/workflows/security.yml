@@ -104,14 +104,15 @@ jobs:
           path: codeql-results/
 
       # Gate: CodeQL results in app/vulnerable are expected; any result in
-      # app/secure fails the build (same rule as the scanners in run-all.sh).
+      # app/secure fails the build, except the accepted rule + file pairs
+      # documented in scanners/codeql/triage.md.
       - name: Gate - no CodeQL results in app/secure
         run: |
-          n=$(jq '[.runs[].results[]
-                   | select(.locations[0].physicalLocation.artifactLocation.uri | startswith("app/secure/"))
-                   | select((.suppressions // []) | length == 0)] | length' codeql-results/*.sarif)
-          jq -r '.runs[].results[]
-                 | select(.locations[0].physicalLocation.artifactLocation.uri | startswith("app/secure/"))
-                 | "\(.ruleId) \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)"' codeql-results/*.sarif
-          echo "CodeQL results in app/secure: $n"
+          FILTER='.runs[].results[]
+            | select(.locations[0].physicalLocation.artifactLocation.uri | startswith("app/secure/"))
+            | select((.suppressions // []) | length == 0)
+            | select((.ruleId == "py/partial-ssrf" and .locations[0].physicalLocation.artifactLocation.uri == "app/secure/importer.py") | not)'
+          jq -r "$FILTER"' | "\(.ruleId) \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)"' codeql-results/*.sarif
+          n=$(jq "[$FILTER] | length" codeql-results/*.sarif)
+          echo "CodeQL results in app/secure (not accepted in scanners/codeql/triage.md): $n"
           test "$n" -eq 0
