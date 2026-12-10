@@ -47,6 +47,11 @@ rules:
           # Flag the request when the enclosing function never validates the URL...
           - patterns:
               - pattern: requests.$METHOD($URL, ...)
+              # Accepted: the URL is the value returned by validate_url().
+              - pattern-not-inside: |
+                  $URL = validate_url(...)
+                  ...
+              # Accepted (older form): validate_url() raises on the parameter.
               - pattern-not-inside: |
                   def $F(..., $URL, ...):
                       ...
